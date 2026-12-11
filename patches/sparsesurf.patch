@@ -1,0 +1,283 @@
+diff --git a/gaussian_renderer/__init__.py b/gaussian_renderer/__init__.py
+index fa5bf85..2b75fb1 100755
+--- a/gaussian_renderer/__init__.py
++++ b/gaussian_renderer/__init__.py
+@@ -158,6 +158,13 @@ def render(viewpoint_camera, pc : GaussianModel, pipe, bg_color : torch.Tensor,
+     rendered_alpha = out_all_map[3:4, ]
+     # print(f"rendered_alpha is {rendered_alpha.mean()}")
+     rendered_distance = out_all_map[4:5, ]
++    if getattr(viewpoint_camera, "cx_ratio", 0.5) != 0.5 or getattr(viewpoint_camera, "cy_ratio", 0.5) != 0.5:
++        rays = getattr(viewpoint_camera, "pp_rays", None)
++        if rays is None:
++            rays = viewpoint_camera.get_rays()
++            viewpoint_camera.pp_rays = rays
++        plane_depth = rendered_distance / -(rendered_normal[0:1] * rays[..., 0] + rendered_normal[1:2] * rays[..., 1]
++                                            + rendered_normal[2:3] + 1.0e-8)
+     feature_map = out_all_map[5:13, ]
+     
+     return_dict =  {"render": rendered_image,
+diff --git a/scene/__init__.py b/scene/__init__.py
+index bc30769..425adac 100755
+--- a/scene/__init__.py
++++ b/scene/__init__.py
+@@ -110,7 +110,8 @@ class Scene:
+                                     image=view.original_image.cpu(), gt_alpha_mask=None,
+                                     image_name='virtual_'+str(idx), uid=idx, data_device='cpu', 
+                                     is_virtual=True, warped_mask=None, 
+-                                    image_path=None, feats=None, pair=None, preload_img=False, warped_gt_feat=None))
++                                    image_path=None, feats=None, pair=None, preload_img=False, warped_gt_feat=None,
++                                    cx_ratio=view.cx_ratio, cy_ratio=view.cy_ratio))
+                 idx+=1   
+             self.virtual_cameras[resolution_scale] = pseudo_cams
+             torch.cuda.empty_cache()
+diff --git a/scene/cameras.py b/scene/cameras.py
+index f7d261f..2b274f8 100755
+--- a/scene/cameras.py
++++ b/scene/cameras.py
+@@ -52,7 +52,8 @@ class Camera(nn.Module):
+     def __init__(self, colmap_id, R, T, FoVx, FoVy, image, gt_alpha_mask,
+                  image_name, image_path, uid, feats, pair, use_mask=False,
+                  trans=np.array([0.0, 0.0, 0.0]), scale=1.0, data_device = "cuda",
+-                 preload_img=True, is_virtual=False, warped_mask=None, warped_gt_feat=None, bounds=None
++                 preload_img=True, is_virtual=False, warped_mask=None, warped_gt_feat=None, bounds=None,
++                 cx_ratio=0.5, cy_ratio=0.5
+                  ):
+         super(Camera, self).__init__()
+ 
+@@ -68,6 +69,8 @@ class Camera(nn.Module):
+         self.is_virtual = is_virtual
+         self.warped_gt_feat = warped_gt_feat
+         self.bounds = bounds
++        self.cx_ratio = float(cx_ratio)
++        self.cy_ratio = float(cy_ratio)
+ 
+         try:
+             self.data_device = torch.device(data_device)
+@@ -81,8 +84,8 @@ class Camera(nn.Module):
+         self.image_height = self.original_image.shape[1]
+         self.Fx = fov2focal(FoVx, self.image_width)
+         self.Fy = fov2focal(FoVy, self.image_height)
+-        self.Cx = 0.5 * self.image_width
+-        self.Cy = 0.5 * self.image_height
++        self.Cx = self.cx_ratio * self.image_width
++        self.Cy = self.cy_ratio * self.image_height
+         self.K = torch.tensor([
+             [self.Fx, 0.0, self.Cx],
+             [0.0, self.Fy, self.Cy],
+@@ -124,8 +127,8 @@ class Camera(nn.Module):
+         fx = self.image_width / (2 * math.tan(self.FoVx / 2.))
+         fy = self.image_height / (2 * math.tan(self.FoVy / 2.))
+         self.intrinsic = torch.tensor(
+-            [[fx, 0., self.image_width/2., 0.],
+-            [0., fy, self.image_height/2., 0.],
++            [[fx, 0., self.Cx, 0.],
++            [0., fy, self.Cy, 0.],
+             [0., 0., 1.0, 0.],
+             [0., 0., 0., 1.0]]
+         ).float().cuda()
+@@ -145,7 +148,8 @@ class Camera(nn.Module):
+             self.mask = loaded_mask
+ 
+         self.world_view_transform = torch.tensor(getWorld2View2(R, T, trans, scale)).transpose(0, 1).cuda()
+-        self.projection_matrix = getProjectionMatrix(znear=self.znear, zfar=self.zfar, fovX=self.FoVx, fovY=self.FoVy).transpose(0,1).cuda()
++        self.projection_matrix = getProjectionMatrix(znear=self.znear, zfar=self.zfar, fovX=self.FoVx, fovY=self.FoVy,
++                                                     cx_ratio=self.cx_ratio, cy_ratio=self.cy_ratio).transpose(0,1).cuda()
+         self.full_proj_transform = (self.world_view_transform.unsqueeze(0).bmm(self.projection_matrix.unsqueeze(0))).squeeze(0)
+         self.camera_center = self.world_view_transform.inverse()[3, :3]
+ 
+@@ -227,7 +231,8 @@ class Camera(nn.Module):
+                 image=self.original_image, gt_alpha_mask=None,
+                 image_name=f'{self.image_name}_right', image_path=None, uid=None, 
+                 feats=None, pair=None,
+-                data_device=self.data_device, preload_img=False)
++                data_device=self.data_device, preload_img=False,
++                cx_ratio=self.cx_ratio, cy_ratio=self.cy_ratio)
+ 
+     def get_stereo_pair_(self, baseline=0.3):
+         tr = np.array([-baseline,0.,0.])
+@@ -236,7 +241,8 @@ class Camera(nn.Module):
+                 image=self.original_image, gt_alpha_mask=None,
+                 image_name=f'{self.image_name}_right', image_path=None, uid=None, 
+                 feats=None, pair=None,
+-                data_device=self.data_device, preload_img=False)
++                data_device=self.data_device, preload_img=False,
++                cx_ratio=self.cx_ratio, cy_ratio=self.cy_ratio)
+     
+     def get_rays(self, scale=1.0):
+         W, H = int(self.image_width/scale), int(self.image_height/scale)
+diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
+index 2f08a96..8899b0c 100755
+--- a/scene/dataset_readers.py
++++ b/scene/dataset_readers.py
+@@ -60,6 +60,15 @@ class CameraInfo(NamedTuple):
+     pair: list = None
+     mask: np.array = None
+     bounds: np.array = None
++    cx_ratio: float = 0.5
++    cy_ratio: float = 0.5
++
++def principal_point_ratios(intr):
++    if intr.model == "PINHOLE":
++        cx, cy = intr.params[2], intr.params[3]
++    else:
++        cx, cy = intr.params[1], intr.params[2]
++    return float(cx) / intr.width, float(cy) / intr.height
+ 
+ class SceneInfo(NamedTuple):
+     point_cloud: BasicPointCloud
+@@ -169,7 +178,10 @@ def readColmapCameras(path, cam_extrinsics, cam_intrinsics, images_folder, read_
+ 
+     feats_list = []
+     scale_list = [1, 2]
+-    if args.resolution == 2:
++    if len(image_paths):
++        ori_w = max(Image.open(q).size[0] for q in image_paths)
++        ori_h = max(Image.open(q).size[1] for q in image_paths)
++    elif args.resolution == 2:
+         ori_w, ori_h = 1600, 1200
+     else:
+         ori_w, ori_h = 768, 576
+@@ -179,8 +191,8 @@ def readColmapCameras(path, cam_extrinsics, cam_intrinsics, images_folder, read_
+         for p in feat_ext.parameters():
+             p.requires_grad = False
+ 
+-        size_w = ori_w // scale
+-        size_h = ori_h // scale
++        size_w = math.ceil((ori_w / scale) / 32) * 32
++        size_h = math.ceil((ori_h / scale) / 32) * 32
+ 
+         rgb_2xd = torch.zeros(n_images, 3, size_h, size_w)
+ 
+@@ -250,7 +262,8 @@ def readColmapCameras(path, cam_extrinsics, cam_intrinsics, images_folder, read_
+         cam_info = CameraInfo(uid=uid, R=R, T=T, FovY=FovY, FovX=FovX, image=image,
+                               image_path=image_path, image_name=image_name, width=width, height=height,
+                               feat=[feats[int(image_name)] for feats in feats_list],
+-                              pair=[int(idx) for idx in pair], mask=mask, bounds=bounds)
++                              pair=[int(idx) for idx in pair], mask=mask, bounds=bounds,
++                              cx_ratio=principal_point_ratios(intr)[0], cy_ratio=principal_point_ratios(intr)[1])
+         cam_infos.append(cam_info)
+     sys.stdout.write('\n')
+     return cam_infos
+@@ -449,7 +462,14 @@ def readColmapSceneInfo(path, images, eval, args, llffhold=8, n_views=3):
+                                            read_mask=read_mask, args=args)
+     cam_infos = sorted(cam_infos_unsorted.copy(), key = lambda x : x.image_name)
+ 
+-    if eval:
++    split_file = os.path.join(path, f"split_{n_views}.json")
++    if eval and os.path.exists(split_file):
++        with open(split_file) as f:
++            split = json.load(f)
++        train_idx, test_idx = split["train"][:n_views], split["test"]
++        train_cam_infos = [c for idx, c in enumerate(cam_infos) if idx in train_idx]
++        test_cam_infos = [c for idx, c in enumerate(cam_infos) if idx in test_idx]
++    elif eval:
+         train_idx = [25, 22, 28, 40, 44, 48, 0, 8, 13]
+         exclude_idx = [3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 36, 37, 38, 39]
+         test_idx = [i for i in np.arange(49) if i not in train_idx + exclude_idx]
+diff --git a/utils/FoundationStereo/dinov2/layers/attention.py b/utils/FoundationStereo/dinov2/layers/attention.py
+index 0fb76ef..5584204 100644
+--- a/utils/FoundationStereo/dinov2/layers/attention.py
++++ b/utils/FoundationStereo/dinov2/layers/attention.py
+@@ -13,6 +13,7 @@ import warnings
+ 
+ from torch import Tensor
+ from torch import nn
++import torch.nn.functional as F
+ 
+ 
+ logger = logging.getLogger("dinov2")
+@@ -57,13 +58,13 @@ class Attention(nn.Module):
+         B, N, C = x.shape
+         qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, C // self.num_heads).permute(2, 0, 3, 1, 4)
+ 
+-        q, k, v = qkv[0] * self.scale, qkv[1], qkv[2]
+-        attn = q @ k.transpose(-2, -1)
++        q, k, v = qkv[0], qkv[1], qkv[2]
+ 
+-        attn = attn.softmax(dim=-1)
+-        attn = self.attn_drop(attn)
++        x = F.scaled_dot_product_attention(
++            q, k, v, scale=self.scale,
++            dropout_p=self.attn_drop.p if self.training else 0.0)
+ 
+-        x = (attn @ v).transpose(1, 2).reshape(B, N, C)
++        x = x.transpose(1, 2).reshape(B, N, C)
+         x = self.proj(x)
+         x = self.proj_drop(x)
+         return x
+diff --git a/utils/camera_utils.py b/utils/camera_utils.py
+index 0b2478f..0b039c0 100755
+--- a/utils/camera_utils.py
++++ b/utils/camera_utils.py
+@@ -113,7 +113,8 @@ def loadCam(args, id, cam_info, resolution_scale):
+                   image=gt_image, gt_alpha_mask=loaded_mask,
+                   image_name=cam_info.image_name, image_path=cam_info.image_path, uid=id,
+                   feats=cam_info.feat, pair=cam_info.pair,
+-                  use_mask=args.use_mask, data_device=args.data_device, bounds=cam_info.bounds)
++                  use_mask=args.use_mask, data_device=args.data_device, bounds=cam_info.bounds,
++                  cx_ratio=cam_info.cx_ratio, cy_ratio=cam_info.cy_ratio)
+ 
+ def cameraList_from_camInfos(cam_infos, resolution_scale, args):
+     camera_list = []
+diff --git a/utils/foundationstereo_utils.py b/utils/foundationstereo_utils.py
+index c9a6394..9ea1149 100644
+--- a/utils/foundationstereo_utils.py
++++ b/utils/foundationstereo_utils.py
+@@ -120,7 +120,7 @@ class Foundation:
+             self.model = self.model.module
+         else:
+             self.model = FoundationStereo(args)
+-        self.model.load_state_dict(torch.load(resolved_ckpt, map_location="cpu")["model"])
++        self.model.load_state_dict(torch.load(resolved_ckpt, map_location="cpu", weights_only=False)["model"])
+         self.model.to(DEVICE)
+         self.model.eval()
+ 
+diff --git a/utils/general_utils.py b/utils/general_utils.py
+index 6be321b..f4857d1 100755
+--- a/utils/general_utils.py
++++ b/utils/general_utils.py
+@@ -116,7 +116,7 @@ def build_scaling_rotation(s, r):
+     L = R @ L
+     return L
+ 
+-def safe_state(silent):
++def safe_state(silent, seed=0):
+     old_f = sys.stdout
+     class F:
+         def __init__(self, silent):
+@@ -134,8 +134,8 @@ def safe_state(silent):
+ 
+     sys.stdout = F(silent)
+ 
+-    random.seed(0)
+-    np.random.seed(0)
+-    torch.manual_seed(0)
++    random.seed(seed)
++    np.random.seed(seed)
++    torch.manual_seed(seed)
+     torch.cuda.set_device(torch.device("cuda:0"))
+ 
+diff --git a/utils/graphics_utils.py b/utils/graphics_utils.py
+index 07b582d..23b8623 100755
+--- a/utils/graphics_utils.py
++++ b/utils/graphics_utils.py
+@@ -69,7 +69,7 @@ def getWorld2View2(R, t, translate=np.array([.0, .0, .0]), scale=1.0):
+     Rt = np.linalg.inv(C2W)
+     return np.float32(Rt)
+ 
+-def getProjectionMatrix(znear, zfar, fovX, fovY):
++def getProjectionMatrix(znear, zfar, fovX, fovY, cx_ratio=0.5, cy_ratio=0.5):
+     tanHalfFovY = math.tan((fovY / 2))
+     tanHalfFovX = math.tan((fovX / 2))
+ 
+@@ -84,8 +84,8 @@ def getProjectionMatrix(znear, zfar, fovX, fovY):
+ 
+     P[0, 0] = 2.0 * znear / (right - left)
+     P[1, 1] = 2.0 * znear / (top - bottom)
+-    P[0, 2] = (right + left) / (right - left)
+-    P[1, 2] = (top + bottom) / (top - bottom)
++    P[0, 2] = (right + left) / (right - left) + 2.0 * cx_ratio - 1.0
++    P[1, 2] = (top + bottom) / (top - bottom) + 2.0 * cy_ratio - 1.0
+     P[3, 2] = z_sign
+     P[2, 2] = z_sign * zfar / (zfar - znear)
+     P[2, 3] = -(zfar * znear) / (zfar - znear)

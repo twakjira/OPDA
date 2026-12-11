@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/OPDA/manual/installation/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Installation - OPDA documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Installation";
+        var mkdocs_page_input_path = "installation.md";
+        var mkdocs_page_url = "/OPDA/manual/installation/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OPDA documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Installation</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#environments">Environments</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#upstream-code">Upstream code</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#eth3d-evaluation-program">ETH3D evaluation program</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#check-the-installation">Check the installation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#folder-layout">Folder layout</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">Python interface</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OPDA documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../quickstart/" class="btn btn-neutral float-right" title="Quick start">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="installation">Installation</h1>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Linux with conda and git. The experiments used Python 3.10, PyTorch 2.7.1, CUDA 12.8, and COLMAP 3.9.1.</li>
+<li>A CUDA GPU for the depth prediction, the training, and the image quality evaluation. The data preparation, the evaluation
+  against the ground truth laser scans, and the statistical tests run on the CPU. The camera coverage script uses the GPU
+  by default and accepts <code>--device cpu</code>.</li>
+<li>COLMAP, available as the command <code>colmap</code>. COLMAP is not part of the conda environments.</li>
+<li>The CUDA toolkit for the compilation of the rasterizers of SparseSurf, 2DGS, and 3DGS.</li>
+<li>A C++ compiler with C++17 support, CMake, Boost, Eigen3, and PCL 1.7 or later for the ETH3D evaluation program.</li>
+<li>The programs <code>wget</code> and <code>7z</code> for the download and the extraction of the ETH3D archives.</li>
+</ul>
+<h2 id="environments">Environments</h2>
+<pre class="highlight"><code class="language-bash">git clone https://github.com/twakjira/OPDA.git
+cd OPDA
+conda env create -f environment.yml
+conda env create -f environment_depth.yml</code></pre>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>File</th>
+<th>Use</th>
+<th>Main packages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>opda</code></td>
+<td><code>environment.yml</code></td>
+<td>Data preparation, training, evaluation, camera coverage, and statistical tests</td>
+<td>Python 3.10, PyTorch 2.7.1 for CUDA 12.8, torchvision 0.22.1, NumPy 2.2.6</td>
+</tr>
+<tr>
+<td><code>opda_depth</code></td>
+<td><code>environment_depth.yml</code></td>
+<td>Depth prediction with Depth Anything 3</td>
+<td>Python 3.10, PyTorch 2.7.1 for CUDA 12.8, xformers 0.0.31.post1, NumPy 1.26.4, Depth Anything 3 at commit <code>3d835ec</code></td>
+</tr>
+</tbody>
+</table>
+<p>The package <code>opda</code> is used from the source folder without installation. The folder of the repository is added to
+<code>PYTHONPATH</code> in every shell, in both environments.</p>
+<pre class="highlight"><code class="language-bash">export PYTHONPATH=/path/to/OPDA</code></pre>
+<h2 id="upstream-code">Upstream code</h2>
+<p>OPDA runs inside the SparseSurf code, and the baseline models are run with the code released by their authors. Each
+patch applies to one commit of the upstream repository.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Repository</th>
+<th>Commit</th>
+<th>Patch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SparseSurf</td>
+<td><a href="https://github.com/miya-oi/SparseSurf">miya-oi/SparseSurf</a></td>
+<td><code>6f2c23c</code></td>
+<td><code>patches/sparsesurf.patch</code></td>
+</tr>
+<tr>
+<td>2DGS</td>
+<td><a href="https://github.com/hbb1/2d-gaussian-splatting">hbb1/2d-gaussian-splatting</a></td>
+<td><code>335ad61</code></td>
+<td><code>patches/2dgs.patch</code></td>
+</tr>
+<tr>
+<td>3DGS</td>
+<td><a href="https://github.com/graphdeco-inria/gaussian-splatting">graphdeco-inria/gaussian-splatting</a></td>
+<td><code>54c035f</code></td>
+<td><code>patches/3dgs.patch</code></td>
+</tr>
+<tr>
+<td>ETH3D evaluation</td>
+<td><a href="https://github.com/ETH3D/multi-view-evaluation">ETH3D/multi-view-evaluation</a></td>
+<td><code>0daa4f4</code></td>
+<td><code>patches/eth3d_evaluation.patch</code></td>
+</tr>
+<tr>
+<td>Depth Anything 3</td>
+<td><a href="https://github.com/ByteDance-Seed/depth-anything-3">ByteDance-Seed/depth-anything-3</a></td>
+<td><code>3d835ec</code></td>
+<td>None, installed by <code>environment_depth.yml</code></td>
+</tr>
+</tbody>
+</table>
+<p>The patches make the following changes.</p>
+<table>
+<thead>
+<tr>
+<th>Patch</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sparsesurf.patch</code></td>
+<td>Principal point of the ETH3D calibration in the cameras and the rendered depth, training and evaluation views from <code>split_&lt;n_views&gt;.json</code>, feature maps at the image size of the scene, random seed, loading of the FoundationStereo checkpoint with PyTorch 2.7.1, and scaled dot product attention in the DINOv2 layers of FoundationStereo</td>
+</tr>
+<tr>
+<td><code>2dgs.patch</code></td>
+<td>Option <code>--n_views</code> for the training split and the initial points, principal point of the ETH3D calibration, option <code>--seed</code>, option <code>--opda</code> for the OPDA loss, and reading of the matplotlib canvas with <code>buffer_rgba</code></td>
+</tr>
+<tr>
+<td><code>3dgs.patch</code></td>
+<td>Option <code>--n_views</code> for the training split and the initial points, principal point of the ETH3D calibration, and option <code>--seed</code></td>
+</tr>
+<tr>
+<td><code>eth3d_evaluation.patch</code></td>
+<td>PCL components <code>common</code>, <code>io</code>, <code>search</code>, and <code>kdtree</code>, and the C++17 standard</td>
+</tr>
+</tbody>
+</table>
+<p>The three reconstruction codes are set up in the environment <code>opda</code>.</p>
+<pre class="highlight"><code class="language-bash">conda activate opda
+
+git clone https://github.com/miya-oi/SparseSurf.git
+cd SparseSurf
+git checkout 6f2c23c
+git apply /path/to/OPDA/patches/sparsesurf.patch
+pip install -e submodules/simple-knn
+pip install -e submodules/diff-plane-rasterization
+cd ..
+
+git clone --recursive https://github.com/hbb1/2d-gaussian-splatting.git
+cd 2d-gaussian-splatting
+git checkout 335ad61
+git submodule update --init --recursive
+git apply /path/to/OPDA/patches/2dgs.patch
+pip install submodules/simple-knn submodules/diff-surfel-rasterization
+cd ..
+
+git clone --recursive https://github.com/graphdeco-inria/gaussian-splatting.git
+cd gaussian-splatting
+git checkout 54c035f
+git submodule update --init --recursive
+git apply /path/to/OPDA/patches/3dgs.patch
+pip install submodules/simple-knn submodules/diff-gaussian-rasterization submodules/fused-ssim
+cd ..</code></pre>
+<p>The <code>pip install</code> lines build the rasterizers listed in the environment file of each repository. The patched 2DGS code
+imports the package <code>opda</code> through <code>PYTHONPATH</code>.</p>
+<p>SparseSurf computes stereo depth with FoundationStereo and requires its checkpoint. The default of SparseSurf is the model
+folder <code>23-51-11</code>, downloaded from the links in the
+<a href="https://github.com/NVlabs/FoundationStereo">FoundationStereo repository</a>. The path of the checkpoint file is set in the
+shell or passed to the training with <code>--foundation_stereo_ckpt</code>. The file <code>cfg.yaml</code> of the model folder is read from the
+folder of the checkpoint.</p>
+<pre class="highlight"><code class="language-bash">export FOUNDATION_STEREO_CKPT=/path/to/23-51-11/model_best_bp2.pth</code></pre>
+<p>The FoundationStereo code of SparseSurf builds its DINOv2 encoder with <code>torch.hub.load</code> from the local folder given by
+the environment variable <code>DINOV2_LOCAL_HUB</code> when this folder exists. Without this variable, <code>torch.hub.load</code> takes the
+repository <code>facebookresearch/dinov2</code> from GitHub, and network access is needed unless the torch hub cache already holds
+the repository.</p>
+<h2 id="eth3d-evaluation-program">ETH3D evaluation program</h2>
+<pre class="highlight"><code class="language-bash">git clone https://github.com/ETH3D/multi-view-evaluation.git
+cd multi-view-evaluation
+git checkout 0daa4f4
+git apply /path/to/OPDA/patches/eth3d_evaluation.patch
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Release ..
+make</code></pre>
+<p>The build creates the executable <code>multi-view-evaluation/build/ETH3DMultiViewEvaluation</code>, passed to
+<code>scripts/evaluate_eth3d.py</code> with <code>--evaluator</code>. When Boost, Eigen3, and PCL are installed in a separate prefix, for
+instance a conda environment with the packages <code>pcl</code>, <code>libboost-devel</code>, and <code>eigen</code> of the channel <code>conda-forge</code>, the
+prefix is passed with <code>-DCMAKE_PREFIX_PATH=/path/to/prefix</code>. CMake 4 requires the additional option
+<code>-DCMAKE_POLICY_VERSION_MINIMUM=3.5</code>.</p>
+<h2 id="check-the-installation">Check the installation</h2>
+<pre class="highlight"><code class="language-bash">conda activate opda
+export PYTHONPATH=/path/to/OPDA
+python -c "import opda; print(opda.__all__)"
+colmap -h
+/path/to/multi-view-evaluation/build/ETH3DMultiViewEvaluation
+cd /path/to/SparseSurf
+python -m opda.train --help
+
+conda activate opda_depth
+python /path/to/OPDA/scripts/precompute_depth.py --help</code></pre>
+<p>The first command prints <code>['DepthAnchoring', 'agreement_count', 'intrinsics']</code>. COLMAP prints its version in the first
+line, and the evaluation program prints a usage example when it is started without arguments. The help of
+<code>python -m opda.train</code> lists the options of SparseSurf with the option <code>--method {sparsesurf,opda,global}</code>. The last
+command prints the options of the depth prediction.</p>
+<h2 id="folder-layout">Folder layout</h2>
+<pre class="highlight"><code class="language-text">OPDA/
+  opda/
+    anchoring.py          agreement count, observation partition, scale fit, and depth loss
+    train.py              optimization of SparseSurf with OPDA
+    evaluate_images.py    image quality on the evaluation views
+    colmap.py             readers of the COLMAP text files
+  scripts/
+    prepare_eth3d.py      scene folders, training splits, and initial points
+    precompute_depth.py   metric depth of Depth Anything 3
+    evaluate_eth3d.py     evaluation against the ground truth laser scans
+    camera_coverage.py    camera coverage of the laser scan points
+    significance.py       hierarchical bootstrap and Holm procedure
+  patches/                changes to SparseSurf, 2DGS, 3DGS, and the ETH3D evaluation program
+  configs/splits.json     training photographs of the 13 scenes
+  environment.yml         environment opda
+  environment_depth.yml   environment opda_depth
+  docs/                   project page and built manual
+  manual/                 sources of this manual
+  mkdocs.yml              configuration of the manual
+  LICENSE.md
+  README.md</code></pre>
+<p>The upstream code, the ETH3D download, the prepared scenes, and the trained models are kept in folders outside the
+repository. Their paths are passed to the commands.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../quickstart/" class="btn btn-neutral float-right" title="Quick start">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../quickstart/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

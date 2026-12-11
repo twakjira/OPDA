@@ -1,0 +1,170 @@
+[
+ {
+  "key": "terrace",
+  "label": "Terrace",
+  "f": {
+   "ss": "0.634",
+   "opda": "0.722"
+  },
+  "items": [
+   {
+    "ss": "assets/views/terrace/v1_ss.webp",
+    "opda": "assets/views/terrace/v1_opda.webp",
+    "ss_n": "assets/views/terrace/v1_ss_n.webp",
+    "opda_n": "assets/views/terrace/v1_opda_n.webp",
+    "thumb": "assets/views/terrace/v1_photo.webp"
+   },
+   {
+    "ss": "assets/views/terrace/v2_ss.webp",
+    "opda": "assets/views/terrace/v2_opda.webp",
+    "ss_n": "assets/views/terrace/v2_ss_n.webp",
+    "opda_n": "assets/views/terrace/v2_opda_n.webp",
+    "thumb": "assets/views/terrace/v2_photo.webp"
+   }
+  ]
+ },
+ {
+  "key": "pipes",
+  "label": "Pipes",
+  "f": {
+   "ss": "0.511",
+   "opda": "0.577"
+  },
+  "items": [
+   {
+    "ss": "assets/views/pipes/v1_ss.webp",
+    "opda": "assets/views/pipes/v1_opda.webp",
+    "ss_n": "assets/views/pipes/v1_ss_n.webp",
+    "opda_n": "assets/views/pipes/v1_opda_n.webp",
+    "thumb": "assets/views/pipes/v1_photo.webp"
+   },
+   {
+    "ss": "assets/views/pipes/v2_ss.webp",
+    "opda": "assets/views/pipes/v2_opda.webp",
+    "ss_n": "assets/views/pipes/v2_ss_n.webp",
+    "opda_n": "assets/views/pipes/v2_opda_n.webp",
+    "thumb": "assets/views/pipes/v2_photo.webp"
+   }
+  ]
+ },
+ {
+  "key": "office",
+  "label": "Office",
+  "f": {
+   "ss": "0.325",
+   "opda": "0.438"
+  },
+  "items": [
+   {
+    "ss": "assets/views/office/v1_ss.webp",
+    "opda": "assets/views/office/v1_opda.webp",
+    "ss_n": "assets/views/office/v1_ss_n.webp",
+    "opda_n": "assets/views/office/v1_opda_n.webp",
+    "thumb": "assets/views/office/v1_photo.webp"
+   },
+   {
+    "ss": "assets/views/office/v2_ss.webp",
+    "opda": "assets/views/office/v2_opda.webp",
+    "ss_n": "assets/views/office/v2_ss_n.webp",
+    "opda_n": "assets/views/office/v2_opda_n.webp",
+    "thumb": "assets/views/office/v2_photo.webp"
+   }
+  ]
+ },
+ {
+  "key": "courtyard",
+  "label": "Courtyard",
+  "f": {
+   "ss": "0.396",
+   "opda": "0.441"
+  },
+  "items": [
+   {
+    "ss": "assets/views/courtyard/v1_ss.webp",
+    "opda": "assets/views/courtyard/v1_opda.webp",
+    "ss_n": "assets/views/courtyard/v1_ss_n.webp",
+    "opda_n": "assets/views/courtyard/v1_opda_n.webp",
+    "thumb": "assets/views/courtyard/v1_photo.webp"
+   },
+   {
+    "ss": "assets/views/courtyard/v2_ss.webp",
+    "opda": "assets/views/courtyard/v2_opda.webp",
+    "ss_n": "assets/views/courtyard/v2_ss_n.webp",
+    "opda_n": "assets/views/courtyard/v2_opda_n.webp",
+    "thumb": "assets/views/courtyard/v2_photo.webp"
+   }
+  ]
+ },
+ {
+  "key": "electro",
+  "label": "Electro",
+  "f": {
+   "ss": "0.298",
+   "opda": "0.373"
+  },
+  "items": [
+   {
+    "ss": "assets/views/electro/v1_ss.webp",
+    "opda": "assets/views/electro/v1_opda.webp",
+    "ss_n": "assets/views/electro/v1_ss_n.webp",
+    "opda_n": "assets/views/electro/v1_opda_n.webp",
+    "thumb": "assets/views/electro/v1_photo.webp"
+   },
+   {
+    "ss": "assets/views/electro/v2_ss.webp",
+    "opda": "assets/views/electro/v2_opda.webp",
+    "ss_n": "assets/views/electro/v2_ss_n.webp",
+    "opda_n": "assets/views/electro/v2_opda_n.webp",
+    "thumb": "assets/views/electro/v2_photo.webp"
+   }
+  ]
+ },
+ {
+  "key": "facade",
+  "label": "Facade",
+  "f": {
+   "ss": "0.339",
+   "opda": "0.363"
+  },
+  "items": [
+   {
+    "ss": "assets/views/facade/v1_ss.webp",
+    "opda": "assets/views/facade/v1_opda.webp",
+    "ss_n": "assets/views/facade/v1_ss_n.webp",
+    "opda_n": "assets/views/facade/v1_opda_n.webp",
+    "thumb": "assets/views/facade/v1_photo.webp"
+   },
+   {
+    "ss": "assets/views/facade/v2_ss.webp",
+    "opda": "assets/views/facade/v2_opda.webp",
+    "ss_n": "assets/views/facade/v2_ss_n.webp",
+    "opda_n": "assets/views/facade/v2_opda_n.webp",
+    "thumb": "assets/views/facade/v2_photo.webp"
+   }
+  ]
+ },
+ {
+  "key": "delivery_area",
+  "label": "Delivery",
+  "f": {
+   "ss": "0.190",
+   "opda": "0.187"
+  },
+  "items": [
+   {
+    "ss": "assets/views/delivery_area/v1_ss.webp",
+    "opda": "assets/views/delivery_area/v1_opda.webp",
+    "ss_n": "assets/views/delivery_area/v1_ss_n.webp",
+    "opda_n": "assets/views/delivery_area/v1_opda_n.webp",
+    "thumb": "assets/views/delivery_area/v1_photo.webp"
+   },
+   {
+    "ss": "assets/views/delivery_area/v2_ss.webp",
+    "opda": "assets/views/delivery_area/v2_opda.webp",
+    "ss_n": "assets/views/delivery_area/v2_ss_n.webp",
+    "opda_n": "assets/views/delivery_area/v2_opda_n.webp",
+    "thumb": "assets/views/delivery_area/v2_photo.webp"
+   }
+  ]
+ }
+]

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/OPDA/manual/method/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Method - OPDA documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Method";
+        var mkdocs_page_input_path = "method.md";
+        var mkdocs_page_url = "/OPDA/manual/method/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OPDA documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Method</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#rendered-depth">Rendered depth</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#agreement-count">Agreement count</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#anchor-set-and-constrained-set">Anchor set and constrained set</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#anchored-scale-fit">Anchored scale fit</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#depth-loss">Depth loss</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#update-schedule">Update schedule</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#camera-coverage">Camera coverage</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">Python interface</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OPDA documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Method</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../quickstart/" class="btn btn-neutral float-left" title="Quick start"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reproduce/" class="btn btn-neutral float-right" title="Reproducing the results">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="method">Method</h1>
+<p>OPDA adds a depth loss to the SparseSurf objective. The scene is observed by <span class="arithmatex">\(N_v\)</span> calibrated training cameras with
+known poses, with <span class="arithmatex">\(N_v=12\)</span> in this study. For camera <span class="arithmatex">\(c\)</span>, the rendered depth in meters is
+<span class="arithmatex">\(\hat{d}_c\in\mathbb{R}^{H\times W}\)</span>, where <span class="arithmatex">\(H\times W\)</span> is the image size in pixels. The set of valid pixels
+<span class="arithmatex">\(\Omega_c\)</span> contains the pixels with a rendered depth greater than <span class="arithmatex">\(10^{-3}\)</span> m. The steps of OPDA are implemented in
+the module <code>opda/anchoring.py</code>.</p>
+<h2 id="rendered-depth">Rendered depth</h2>
+<p>SparseSurf represents the scene with planar Gaussian primitives. The rendered depth is the depth at the intersection of
+the camera ray through pixel <span class="arithmatex">\((u,v)\)</span> with the blended plane of the primitives:</p>
+<div class="arithmatex">\[
+\hat{d}_c(u,v)=\frac{\bar{\delta}_c(u,v)}{-\bar{\mathbf{n}}_c(u,v)^{\top}\mathbf{K}_c^{-1}\left[u,v,1\right]^{\top}},
+\]</div>
+<p>where <span class="arithmatex">\(\bar{\delta}_c\)</span> is the blended plane distance, <span class="arithmatex">\(\bar{\mathbf{n}}_c\)</span> is the blended normal, and
+<span class="arithmatex">\(\mathbf{K}_c\)</span> is the intrinsic matrix of camera <span class="arithmatex">\(c\)</span>. In the code, <span class="arithmatex">\(\hat{d}_c\)</span> is the output <code>plane_depth</code> of the
+SparseSurf renderer. The same rendered depth is used for the agreement count and for the depth loss.</p>
+<h2 id="agreement-count">Agreement count</h2>
+<p>For each pixel <span class="arithmatex">\((u,v)\in\Omega_c\)</span>, the rendered depth is lifted to a scene point <span class="arithmatex">\(\mathbf{X}\)</span>, and <span class="arithmatex">\(\mathbf{X}\)</span> is
+projected into the other training cameras:</p>
+<div class="arithmatex">\[
+\mathbf{X}=\mathbf{R}_c^{\top}\left(\mathbf{K}_c^{-1}\left[u,v,1\right]^{\top}\hat{d}_c(u,v)-\mathbf{t}_c\right),
+\]</div>
+<p>where <span class="arithmatex">\(\mathbf{R}_c\)</span> is the rotation matrix from world to camera coordinates of camera <span class="arithmatex">\(c\)</span>, and <span class="arithmatex">\(\mathbf{t}_c\)</span> is
+the corresponding translation vector. The projection of a scene point into another training camera <span class="arithmatex">\(c'\)</span> is denoted by
+<span class="arithmatex">\(\pi_{c'}(\cdot)\)</span>, with <span class="arithmatex">\(z_{c'}(\cdot)\)</span> denoting the depth in the frame of camera <span class="arithmatex">\(c'\)</span>. Camera <span class="arithmatex">\(c'\)</span> belongs to the
+set of valid cameras <span class="arithmatex">\(\mathcal{C}_c(u,v)\)</span> when <span class="arithmatex">\(\mathbf{X}\)</span> projects inside the image, with both <span class="arithmatex">\(z_{c'}(\mathbf{X})\)</span>
+and <span class="arithmatex">\(\hat{d}_{c'}(\pi_{c'}(\mathbf{X}))\)</span> exceeding <span class="arithmatex">\(10^{-3}\)</span> m. The agreement count is given by:</p>
+<div class="arithmatex">\[
+a_c(u,v)=\sum_{c'\in\mathcal{C}_c(u,v)}\mathbb{I}\left[\left|\hat{d}_{c'}\left(\pi_{c'}(\mathbf{X})\right)-z_{c'}(\mathbf{X})\right|&lt;\tau\left(z_{c'}(\mathbf{X})\right)\right],
+\qquad
+\tau(z)=\max\left(\tau_r z,\;\tau_a\right),
+\]</div>
+<p>where <span class="arithmatex">\(\mathbb{I}[\cdot]\)</span> is the indicator function, <span class="arithmatex">\(\tau_r=0.02\)</span> is the relative tolerance, and <span class="arithmatex">\(\tau_a=0.02\)</span> m is
+the minimum tolerance. The agreement count is computed from the reconstruction alone, without the laser scans and
+without gradient propagation.</p>
+<p>The function <code>agreement_count</code> implements this step. It reads the focal lengths and the principal point of each camera
+with the function <code>intrinsics</code>, and it reads the rendered depth of camera <span class="arithmatex">\(c'\)</span> at the pixel that contains the
+projection of <span class="arithmatex">\(\mathbf{X}\)</span>.</p>
+<h2 id="anchor-set-and-constrained-set">Anchor set and constrained set</h2>
+<p>The monocular prior is the nested model <code>DA3NESTED-GIANT-LARGE-1.1</code> of Depth Anything 3. The model predicts depth in meters
+from the photograph and the calibrated focal lengths. For each training photograph, the metric depth map <span class="arithmatex">\(d_{m,c}\)</span> is
+predicted once before the optimization at a processing resolution of 504 pixels. The script <code>scripts/precompute_depth.py</code>
+resamples the prediction to the size of the training photograph with bilinear interpolation and writes the depth map. The
+method <code>DepthAnchoring.prior</code> loads the depth map of a camera.</p>
+<p>The agreement count assigns each valid pixel to the anchor set <span class="arithmatex">\(\mathcal{A}_c\)</span> or to the disjoint constrained set
+<span class="arithmatex">\(\mathcal{S}_c\)</span>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\mathcal{A}_c&amp;=\left\{(u,v)\in\Omega_c:\;a_c(u,v)\geq a_{\min},\;d_{m,c}(u,v)&gt;10^{-3}~\mathrm{m}\right\},\\
+\mathcal{S}_c&amp;=\left\{(u,v)\in\Omega_c:\;a_c(u,v)&lt;a_{\min},\;d_{m,c}(u,v)&gt;10^{-3}~\mathrm{m}\right\},
+\end{aligned}
+\]</div>
+<p>where <span class="arithmatex">\(a_{\min}=2\)</span> is the anchor threshold. Agreement with two other cameras ensures that each anchor pixel is observed
+consistently from at least three camera positions. The method <code>DepthAnchoring.rebuild</code> forms both sets for every training
+camera.</p>
+<h2 id="anchored-scale-fit">Anchored scale fit</h2>
+<p>The anchor set determines the scale of the monocular prediction. The scale factor <span class="arithmatex">\(\sigma_c\)</span> is the median ratio of the
+rendered depth to the predicted depth over the anchor set:</p>
+<div class="arithmatex">\[
+\sigma_c=\operatorname*{median}_{(u,v)\in\mathcal{A}_c}\frac{\hat{d}_c(u,v)}{d_{m,c}(u,v)}.
+\]</div>
+<p>The scale fit is accepted when the anchor set contains at least 256 pixels and the median relative residual of the scaled
+prediction over the anchor pixels is at most 0.25. The residual of a pixel is the absolute difference between the scaled
+prediction and the rendered depth, divided by the rendered depth. Otherwise, no pixels are assigned to the constrained
+set of camera <span class="arithmatex">\(c\)</span> until the next partition update. For an accepted fit, the anchored prior <span class="arithmatex">\(d_{p,c}\)</span> is given by:</p>
+<div class="arithmatex">\[
+d_{p,c}(u,v)=\mathrm{clip}\left(\sigma_c\,d_{m,c}(u,v),\;\frac{q_1}{\kappa},\;\kappa\,q_{99}\right),
+\]</div>
+<p>where <span class="arithmatex">\(q_k\)</span> is the <span class="arithmatex">\(k\)</span>th percentile of <span class="arithmatex">\(\hat{d}_c\)</span> over <span class="arithmatex">\(\mathcal{A}_c\)</span>, and <span class="arithmatex">\(\kappa=2\)</span> is the extrapolation
+factor. The clipping limits the extrapolation of the scaled prediction beyond the range of the rendered depth over the
+anchor set.</p>
+<p>The method <code>DepthAnchoring.rebuild</code> computes the scale factor, the acceptance test, and the anchored prior. It stores the
+anchored prior and the constrained set of every camera with an accepted fit.</p>
+<h2 id="depth-loss">Depth loss</h2>
+<p>The OPDA loss is the mean relative error between the rendered depth and the anchored prior over the constrained set,
+multiplied by the loss weight <span class="arithmatex">\(\lambda\)</span>:</p>
+<div class="arithmatex">\[
+\mathcal{L}_{\mathrm{OPDA}}=
+\begin{cases}
+\displaystyle\frac{\lambda}{\left|\mathcal{S}_c\right|}\sum_{(u,v)\in\mathcal{S}_c}\frac{\left|\hat{d}_c(u,v)-d_{p,c}(u,v)\right|}{\max\left(d_{p,c}(u,v),\,10^{-3}~\mathrm{m}\right)}, &amp; \left|\mathcal{S}_c\right|&gt;0,\\[4pt]
+0, &amp; \left|\mathcal{S}_c\right|=0,
+\end{cases}
+\]</div>
+<p>where <span class="arithmatex">\(\lambda=0.1\)</span>, and <span class="arithmatex">\(\left|\mathcal{S}_c\right|\)</span> is the number of constrained pixels in camera <span class="arithmatex">\(c\)</span>. The total
+loss of camera <span class="arithmatex">\(c\)</span> is given by:</p>
+<div class="arithmatex">\[
+\mathcal{L}_{\mathrm{total}}=\mathcal{L}_{\mathrm{backbone}}+\mathcal{L}_{\mathrm{OPDA}},
+\]</div>
+<p>where <span class="arithmatex">\(\mathcal{L}_{\mathrm{backbone}}\)</span> is the SparseSurf objective of the same camera. The method <code>DepthAnchoring.loss</code>
+returns <span class="arithmatex">\(\mathcal{L}_{\mathrm{OPDA}}\)</span> for the selected camera, and <code>opda/train.py</code> adds it to the SparseSurf objective.
+The OPDA loss adds no learnable parameters.</p>
+<h2 id="update-schedule">Update schedule</h2>
+<p>Partition updates and depth supervision start at iteration <span class="arithmatex">\(n_0=500\)</span>. The partition and the scale fit are recomputed
+every <span class="arithmatex">\(\Delta n=250\)</span> iterations through iteration <span class="arithmatex">\(N=7{,}000\)</span>. The methods
+<code>DepthAnchoring.active</code> and <code>DepthAnchoring.should_refresh</code> implement the schedule. The script <code>opda/train.py</code> follows
+the steps below, where steps 2 to 5 are repeated for every iteration <span class="arithmatex">\(n=1,\dots,N\)</span>.</p>
+<ol>
+<li>Initialize the scene parameters <span class="arithmatex">\(\Theta\)</span> from the SfM points.</li>
+<li>When <span class="arithmatex">\(n\geq n_0\)</span> and <span class="arithmatex">\(n\)</span> is a multiple of <span class="arithmatex">\(\Delta n\)</span>, render <span class="arithmatex">\(\hat{d}_c\)</span> for every training camera
+   without gradient propagation. Compute <span class="arithmatex">\(a_c\)</span>, form <span class="arithmatex">\(\mathcal{A}_c\)</span> and <span class="arithmatex">\(\mathcal{S}_c\)</span>, and compute <span class="arithmatex">\(\sigma_c\)</span>
+   and <span class="arithmatex">\(d_{p,c}\)</span>. Set <span class="arithmatex">\(\mathcal{S}_c=\emptyset\)</span> when the fit of camera <span class="arithmatex">\(c\)</span> is not accepted.</li>
+<li>Select a training camera <span class="arithmatex">\(c\)</span> in random order without replacement, and render the image and <span class="arithmatex">\(\hat{d}_c\)</span>.</li>
+<li>Compute <span class="arithmatex">\(\mathcal{L}_{\mathrm{total}}\)</span>, where <span class="arithmatex">\(\mathcal{L}_{\mathrm{OPDA}}=0\)</span> for <span class="arithmatex">\(n&lt;n_0\)</span>.</li>
+<li>Densify and prune the primitives following the SparseSurf schedule, and update <span class="arithmatex">\(\Theta\)</span> by gradient descent.</li>
+</ol>
+<p>Between two updates, the OPDA loss of the selected camera is computed from the cached anchored prior on the constrained
+set. Since the partition is recomputed during the optimization, pixels can be reassigned between the anchor set and the
+constrained set as the reconstruction evolves.</p>
+<p>With the option <code>--opda</code> of the patched 2DGS code, the same class is applied to the rendered depth of 2DGS, the output
+<code>surf_depth</code> of its renderer. In this configuration, the partition and the scale fit are recomputed every 250 iterations
+from iteration 500 through iteration 30,000.</p>
+<h2 id="settings">Settings</h2>
+<p>The settings are identical for all scenes.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Setting</th>
+<th>Value</th>
+<th>Name in the code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agreement across views</td>
+<td>Training cameras <span class="arithmatex">\(N_v\)</span></td>
+<td>12</td>
+<td><code>--n_views</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Relative tolerance <span class="arithmatex">\(\tau_r\)</span></td>
+<td>0.02</td>
+<td><code>rel_tol</code> of <code>agreement_count</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Minimum tolerance <span class="arithmatex">\(\tau_a\)</span></td>
+<td>0.02 m</td>
+<td><code>abs_tol</code> of <code>agreement_count</code></td>
+</tr>
+<tr>
+<td>Monocular prior</td>
+<td>Model</td>
+<td>Depth Anything 3, nested model <code>DA3NESTED-GIANT-LARGE-1.1</code></td>
+<td><code>MODEL</code> in <code>scripts/precompute_depth.py</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Processing resolution</td>
+<td>504 pixels</td>
+<td>Default of the Depth Anything 3 interface</td>
+</tr>
+<tr>
+<td></td>
+<td>Resampling to the training resolution</td>
+<td>Bilinear interpolation</td>
+<td><code>scripts/precompute_depth.py</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Minimum predicted depth</td>
+<td><span class="arithmatex">\(10^{-3}\)</span> m</td>
+<td><code>DepthAnchoring.rebuild</code></td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>Anchor threshold <span class="arithmatex">\(a_{\min}\)</span></td>
+<td>2</td>
+<td><code>min_agree</code></td>
+</tr>
+<tr>
+<td>Scale fit</td>
+<td>Scale estimator</td>
+<td>Median ratio over <span class="arithmatex">\(\mathcal{A}_c\)</span></td>
+<td><code>DepthAnchoring.rebuild</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Minimum number of anchor pixels</td>
+<td>256</td>
+<td><code>min_anchor_pixels</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Maximum median relative residual</td>
+<td>0.25</td>
+<td><code>max_anchor_residual</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Extrapolation factor <span class="arithmatex">\(\kappa\)</span></td>
+<td>2</td>
+<td><code>max_depth_ratio</code></td>
+</tr>
+<tr>
+<td>Depth loss</td>
+<td>Loss weight <span class="arithmatex">\(\lambda\)</span></td>
+<td>0.1</td>
+<td><code>weight</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Supervision start <span class="arithmatex">\(n_0\)</span></td>
+<td>Iteration 500</td>
+<td><code>start_iter</code></td>
+</tr>
+<tr>
+<td>Optimization</td>
+<td>Partition update interval <span class="arithmatex">\(\Delta n\)</span></td>
+<td>250 iterations</td>
+<td><code>refresh</code></td>
+</tr>
+<tr>
+<td></td>
+<td>Number of training iterations <span class="arithmatex">\(N\)</span></td>
+<td>7,000</td>
+<td><code>--iterations</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="camera-coverage">Camera coverage</h2>
+<p>The camera coverage of the reference surface characterizes the acquisition geometry independently of the reconstruction.
+For each laser scan point <span class="arithmatex">\(\mathbf{g}\)</span>, the observation count <span class="arithmatex">\(\nu(\mathbf{g})\)</span> is the number of training cameras
+that observe the point:</p>
+<div class="arithmatex">\[
+\nu(\mathbf{g})=\sum_{c\in\mathcal{C}(\mathbf{g})}\mathbb{I}\left[\left|z_c(\mathbf{g})-Z_c\left(\pi_c(\mathbf{g})\right)\right|&lt;\tau_{\mathrm{cov}}\left(z_c(\mathbf{g})\right)\right],
+\qquad
+\tau_{\mathrm{cov}}(z)=\max\left(0.01z,\;0.03~\mathrm{m}\right),
+\]</div>
+<p>where <span class="arithmatex">\(\mathcal{C}(\mathbf{g})\)</span> contains the training cameras with <span class="arithmatex">\(\mathbf{g}\)</span> projected inside the image at a depth
+within the depth range of the camera, and <span class="arithmatex">\(Z_c\)</span> is the scan depth buffer of camera <span class="arithmatex">\(c\)</span>. The depth range of a camera is
+bounded by 0.9 times the 1st percentile and 1.1 times the 99th percentile of the depth over the SfM points of the ETH3D
+calibration observed in the photograph. The scan depth buffer is rasterized at a maximum image dimension of 1,600 pixels,
+and each pixel stores the smallest depth among the scan points that project into the pixel. Scan points observed by at
+least one training camera form the observed reference surface. The coverage fraction is given by:</p>
+<div class="arithmatex">\[
+\rho(k)=\frac{\left|\left\{\mathbf{g}\in\mathcal{G}_q:\;\min_{\mathbf{g}'\in\mathcal{O}_k}\left\|\mathbf{g}-\mathbf{g}'\right\|\leq 25~\mathrm{mm}\right\}\right|}{\left|\mathcal{G}_q\right|},
+\]</div>
+<p>where <span class="arithmatex">\(\mathcal{O}_k\)</span> contains the scan points observed by at least <span class="arithmatex">\(k\)</span> cameras. The set <span class="arithmatex">\(\mathcal{G}_q\)</span> contains
+at most 2,000,000 points sampled uniformly at random without replacement from the observed reference surface with
+random seed 0. The script <code>scripts/camera_coverage.py</code> computes the observation count with the function
+<code>observation_counts</code> and <span class="arithmatex">\(\rho(3)\)</span> with the function <code>coverage_fraction</code>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../quickstart/" class="btn btn-neutral float-left" title="Quick start"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../reproduce/" class="btn btn-neutral float-right" title="Reproducing the results">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../quickstart/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../reproduce/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

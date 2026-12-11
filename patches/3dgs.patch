@@ -1,0 +1,204 @@
+diff --git a/arguments/__init__.py b/arguments/__init__.py
+index 0b2f448..3a5262d 100644
+--- a/arguments/__init__.py
++++ b/arguments/__init__.py
+@@ -56,6 +56,7 @@ class ModelParams(ParamGroup):
+         self.train_test_exp = False
+         self.data_device = "cuda"
+         self.eval = False
++        self.n_views = 0
+         super().__init__(parser, "Loading Parameters", sentinel)
+ 
+     def extract(self, args):
+diff --git a/scene/__init__.py b/scene/__init__.py
+index 8091614..93db12a 100644
+--- a/scene/__init__.py
++++ b/scene/__init__.py
+@@ -41,7 +41,7 @@ class Scene:
+         self.test_cameras = {}
+ 
+         if os.path.exists(os.path.join(args.source_path, "sparse")):
+-            scene_info = sceneLoadTypeCallbacks["Colmap"](args.source_path, args.images, args.depths, args.eval, args.train_test_exp)
++            scene_info = sceneLoadTypeCallbacks["Colmap"](args.source_path, args.images, args.depths, args.eval, args.train_test_exp, args.n_views)
+         elif os.path.exists(os.path.join(args.source_path, "transforms_train.json")):
+             print("Found transforms_train.json file, assuming Blender data set!")
+             scene_info = sceneLoadTypeCallbacks["Blender"](args.source_path, args.white_background, args.depths, args.eval)
+diff --git a/scene/cameras.py b/scene/cameras.py
+index 63161b9..0427d9a 100644
+--- a/scene/cameras.py
++++ b/scene/cameras.py
+@@ -20,9 +20,12 @@ class Camera(nn.Module):
+     def __init__(self, resolution, colmap_id, R, T, FoVx, FoVy, depth_params, image, invdepthmap,
+                  image_name, uid,
+                  trans=np.array([0.0, 0.0, 0.0]), scale=1.0, data_device = "cuda",
+-                 train_test_exp = False, is_test_dataset = False, is_test_view = False
++                 train_test_exp = False, is_test_dataset = False, is_test_view = False,
++                 cx_ratio = 0.5, cy_ratio = 0.5
+                  ):
+         super(Camera, self).__init__()
++        self.cx_ratio = float(cx_ratio)
++        self.cy_ratio = float(cy_ratio)
+ 
+         self.uid = uid
+         self.colmap_id = colmap_id
+@@ -84,7 +87,8 @@ class Camera(nn.Module):
+         self.scale = scale
+ 
+         self.world_view_transform = torch.tensor(getWorld2View2(R, T, trans, scale)).transpose(0, 1).cuda()
+-        self.projection_matrix = getProjectionMatrix(znear=self.znear, zfar=self.zfar, fovX=self.FoVx, fovY=self.FoVy).transpose(0,1).cuda()
++        self.projection_matrix = getProjectionMatrix(znear=self.znear, zfar=self.zfar, fovX=self.FoVx, fovY=self.FoVy,
++                                                     cx_ratio=self.cx_ratio, cy_ratio=self.cy_ratio).transpose(0,1).cuda()
+         self.full_proj_transform = (self.world_view_transform.unsqueeze(0).bmm(self.projection_matrix.unsqueeze(0))).squeeze(0)
+         self.camera_center = self.world_view_transform.inverse()[3, :3]
+         
+diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
+index 493d98d..d77101b 100644
+--- a/scene/dataset_readers.py
++++ b/scene/dataset_readers.py
+@@ -36,6 +36,15 @@ class CameraInfo(NamedTuple):
+     width: int
+     height: int
+     is_test: bool
++    cx_ratio: float = 0.5
++    cy_ratio: float = 0.5
++
++def principal_point_ratios(intr):
++    if intr.model == "PINHOLE":
++        cx, cy = intr.params[2], intr.params[3]
++    else:
++        cx, cy = intr.params[1], intr.params[2]
++    return float(cx) / intr.width, float(cy) / intr.height
+ 
+ class SceneInfo(NamedTuple):
+     point_cloud: BasicPointCloud
+@@ -45,6 +54,14 @@ class SceneInfo(NamedTuple):
+     ply_path: str
+     is_nerf_synthetic: bool
+ 
++def read_split(path, cam_infos, n_views):
++    with open(os.path.join(path, "split_%d.json" % n_views)) as f:
++        split = json.load(f)
++    train_idx, test_idx = set(split["train"][:n_views]), set(split["test"])
++    train = [c for i, c in enumerate(cam_infos) if i in train_idx]
++    test = [c for i, c in enumerate(cam_infos) if i in test_idx]
++    return train, test, os.path.join(path, "%d_views" % n_views, "dense", "fused.ply")
++
+ def getNerfppNorm(cam_info):
+     def get_center_and_diag(cam_centers):
+         cam_centers = np.hstack(cam_centers)
+@@ -111,7 +128,8 @@ def readColmapCameras(cam_extrinsics, cam_intrinsics, depths_params, images_fold
+ 
+         cam_info = CameraInfo(uid=uid, R=R, T=T, FovY=FovY, FovX=FovX, depth_params=depth_params,
+                               image_path=image_path, image_name=image_name, depth_path=depth_path,
+-                              width=width, height=height, is_test=image_name in test_cam_names_list)
++                              width=width, height=height, is_test=image_name in test_cam_names_list,
++                              cx_ratio=principal_point_ratios(intr)[0], cy_ratio=principal_point_ratios(intr)[1])
+         cam_infos.append(cam_info)
+ 
+     sys.stdout.write('\n')
+@@ -142,7 +160,7 @@ def storePly(path, xyz, rgb):
+     ply_data = PlyData([vertex_element])
+     ply_data.write(path)
+ 
+-def readColmapSceneInfo(path, images, depths, eval, train_test_exp, llffhold=8):
++def readColmapSceneInfo(path, images, depths, eval, train_test_exp, n_views=0, llffhold=8):
+     try:
+         cameras_extrinsic_file = os.path.join(path, "sparse/0", "images.bin")
+         cameras_intrinsic_file = os.path.join(path, "sparse/0", "cameras.bin")
+@@ -200,9 +218,13 @@ def readColmapSceneInfo(path, images, depths, eval, train_test_exp, llffhold=8):
+     train_cam_infos = [c for c in cam_infos if train_test_exp or not c.is_test]
+     test_cam_infos = [c for c in cam_infos if c.is_test]
+ 
++    split_ply = None
++    if n_views > 0:
++        train_cam_infos, test_cam_infos, split_ply = read_split(path, cam_infos, n_views)
++
+     nerf_normalization = getNerfppNorm(train_cam_infos)
+ 
+-    ply_path = os.path.join(path, "sparse/0/points3D.ply")
++    ply_path = os.path.join(path, "sparse/0/points3D.ply") if split_ply is None else split_ply
+     bin_path = os.path.join(path, "sparse/0/points3D.bin")
+     txt_path = os.path.join(path, "sparse/0/points3D.txt")
+     if not os.path.exists(ply_path):
+diff --git a/train.py b/train.py
+index 8206903..a8e85be 100644
+--- a/train.py
++++ b/train.py
+@@ -267,13 +267,14 @@ if __name__ == "__main__":
+     parser.add_argument('--disable_viewer', action='store_true', default=False)
+     parser.add_argument("--checkpoint_iterations", nargs="+", type=int, default=[])
+     parser.add_argument("--start_checkpoint", type=str, default = None)
++    parser.add_argument("--seed", type=int, default=0)
+     args = parser.parse_args(sys.argv[1:])
+     args.save_iterations.append(args.iterations)
+     
+     print("Optimizing " + args.model_path)
+ 
+     # Initialize system state (RNG)
+-    safe_state(args.quiet)
++    safe_state(args.quiet, args.seed)
+ 
+     # Start GUI server, configure and run training
+     if not args.disable_viewer:
+diff --git a/utils/camera_utils.py b/utils/camera_utils.py
+index 590b1e6..4b34d82 100644
+--- a/utils/camera_utils.py
++++ b/utils/camera_utils.py
+@@ -64,7 +64,8 @@ def loadCam(args, id, cam_info, resolution_scale, is_nerf_synthetic, is_test_dat
+                   FoVx=cam_info.FovX, FoVy=cam_info.FovY, depth_params=cam_info.depth_params,
+                   image=image, invdepthmap=invdepthmap,
+                   image_name=cam_info.image_name, uid=id, data_device=args.data_device,
+-                  train_test_exp=args.train_test_exp, is_test_dataset=is_test_dataset, is_test_view=cam_info.is_test)
++                  train_test_exp=args.train_test_exp, is_test_dataset=is_test_dataset, is_test_view=cam_info.is_test,
++                  cx_ratio=cam_info.cx_ratio, cy_ratio=cam_info.cy_ratio)
+ 
+ def cameraList_from_camInfos(cam_infos, resolution_scale, args, is_nerf_synthetic, is_test_dataset):
+     camera_list = []
+diff --git a/utils/general_utils.py b/utils/general_utils.py
+index 541c082..fcf504d 100644
+--- a/utils/general_utils.py
++++ b/utils/general_utils.py
+@@ -109,7 +109,7 @@ def build_scaling_rotation(s, r):
+     L = R @ L
+     return L
+ 
+-def safe_state(silent):
++def safe_state(silent, seed=0):
+     old_f = sys.stdout
+     class F:
+         def __init__(self, silent):
+@@ -127,7 +127,7 @@ def safe_state(silent):
+ 
+     sys.stdout = F(silent)
+ 
+-    random.seed(0)
+-    np.random.seed(0)
+-    torch.manual_seed(0)
++    random.seed(seed)
++    np.random.seed(seed)
++    torch.manual_seed(seed)
+     torch.cuda.set_device(torch.device("cuda:0"))
+diff --git a/utils/graphics_utils.py b/utils/graphics_utils.py
+index b4627d8..4250708 100644
+--- a/utils/graphics_utils.py
++++ b/utils/graphics_utils.py
+@@ -48,7 +48,7 @@ def getWorld2View2(R, t, translate=np.array([.0, .0, .0]), scale=1.0):
+     Rt = np.linalg.inv(C2W)
+     return np.float32(Rt)
+ 
+-def getProjectionMatrix(znear, zfar, fovX, fovY):
++def getProjectionMatrix(znear, zfar, fovX, fovY, cx_ratio=0.5, cy_ratio=0.5):
+     tanHalfFovY = math.tan((fovY / 2))
+     tanHalfFovX = math.tan((fovX / 2))
+ 
+@@ -63,8 +63,8 @@ def getProjectionMatrix(znear, zfar, fovX, fovY):
+ 
+     P[0, 0] = 2.0 * znear / (right - left)
+     P[1, 1] = 2.0 * znear / (top - bottom)
+-    P[0, 2] = (right + left) / (right - left)
+-    P[1, 2] = (top + bottom) / (top - bottom)
++    P[0, 2] = (right + left) / (right - left) + 2.0 * cx_ratio - 1.0
++    P[1, 2] = (top + bottom) / (top - bottom) + 2.0 * cy_ratio - 1.0
+     P[3, 2] = z_sign
+     P[2, 2] = z_sign * zfar / (zfar - znear)
+     P[2, 3] = -(zfar * znear) / (zfar - znear)

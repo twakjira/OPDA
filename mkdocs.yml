@@ -1,0 +1,31 @@
+site_name: OPDA documentation
+site_description: Observation-partitioned depth anchoring for surface reconstruction of built environments with sparse-view Gaussian splatting
+site_url: https://twakjira.github.io/OPDA/manual/
+edit_uri: ""
+docs_dir: manual
+site_dir: docs/manual
+theme:
+  name: readthedocs
+  navigation_depth: 3
+  prev_next_buttons_location: both
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Quick start: quickstart.md
+  - Method: method.md
+  - Reproducing the results: reproduce.md
+  - Python interface: api.md
+  - Data and released files: data.md
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: false
+  - admonition
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+exclude_docs: |
+  requirements.txt

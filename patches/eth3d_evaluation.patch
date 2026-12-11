@@ -1,0 +1,22 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c81f9d8..a5e74e2 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -15,7 +15,7 @@ find_package(Eigen3 REQUIRED)
+ include_directories(${EIGEN3_INCLUDE_DIRS})
+ 
+ # External dependency: PCL
+-find_package(PCL 1.7 REQUIRED)
++find_package(PCL 1.7 REQUIRED COMPONENTS common io search kdtree)
+ include_directories(${PCL_INCLUDE_DIRS})
+ link_directories(${PCL_LIBRARY_DIRS})
+ add_definitions(${PCL_DEFINITIONS})
+@@ -34,7 +34,7 @@ if(NOT CMAKE_BUILD_TYPE)
+ endif()
+ 
+ if(NOT "${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+-    add_definitions("-O2 -msse2 -msse3 -std=c++11")
++    add_definitions("-O2 -msse2 -msse3 -std=c++17")
+ endif()
+ 
+ include_directories(

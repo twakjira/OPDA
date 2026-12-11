@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/README.md
+!/LICENSE.md
+!/environment.yml
+!/environment_depth.yml
+!/configs/
+!/docs/
+!/opda/
+!/patches/
+!/scripts/
+!/manual/
+!/mkdocs.yml
+!/.readthedocs.yaml
+__pycache__/
+*.pyc

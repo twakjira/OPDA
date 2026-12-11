@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/OPDA/manual/data/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Data and released files - OPDA documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Data and released files";
+        var mkdocs_page_input_path = "data.md";
+        var mkdocs_page_url = "/OPDA/manual/data/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OPDA documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">Python interface</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Data and released files</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#configssplitsjson">configs/splits.json</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#eth3d-scene-folder">ETH3D scene folder</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#prepared-scene-folder">Prepared scene folder</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#depth-prior-files">Depth prior files</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#run-folder">Run folder</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#eth3djson">eth3d.json</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#imagesjson">images.json</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#camera-coverage-file">Camera coverage file</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#output-of-the-statistical-tests">Output of the statistical tests</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OPDA documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Data and released files</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../api/" class="btn btn-neutral float-left" title="Python interface"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="data-and-released-files">Data and released files</h1>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Use</th>
+<th>Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.eth3d.net/datasets">ETH3D high-resolution multi-view benchmark</a></td>
+<td>Photographs, camera calibration, and ground truth laser scans of 13 scenes</td>
+<td>Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</td>
+</tr>
+<tr>
+<td>Depth Anything 3 model <a href="https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1">DA3NESTED-GIANT-LARGE-1.1</a></td>
+<td>Monocular metric depth prior</td>
+<td>CC BY-NC 4.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ByteDance-Seed/depth-anything-3">Depth Anything 3</a> code</td>
+<td>Interface of the depth prediction</td>
+<td>Apache License 2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/miya-oi/SparseSurf">SparseSurf</a> code</td>
+<td>Backbone of OPDA and baseline model</td>
+<td>Gaussian Splatting license</td>
+</tr>
+<tr>
+<td><a href="https://github.com/hbb1/2d-gaussian-splatting">2DGS</a> code</td>
+<td>Baseline model and second backbone of the OPDA loss</td>
+<td>Gaussian Splatting license</td>
+</tr>
+<tr>
+<td><a href="https://github.com/graphdeco-inria/gaussian-splatting">3DGS</a> code</td>
+<td>Baseline model</td>
+<td>Gaussian Splatting license</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ETH3D/multi-view-evaluation">ETH3D evaluation program</a></td>
+<td>Accuracy, completeness, and F-score against the laser scans</td>
+<td>BSD license</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NVlabs/FoundationStereo">FoundationStereo</a> model</td>
+<td>Stereo depth of the SparseSurf objective</td>
+<td>Terms of the file <code>LICENSE</code> in its repository</td>
+</tr>
+<tr>
+<td><a href="https://colmap.github.io/">COLMAP</a></td>
+<td>Triangulation of the initial points</td>
+<td>New BSD license</td>
+</tr>
+</tbody>
+</table>
+<p>The terms of the ETH3D data are stated on the <a href="https://www.eth3d.net/">ETH3D website</a>, and the terms of the Depth
+Anything 3 model are stated on its model card. The terms of each code are stated in the license file of its repository
+at the commit listed in <a href="../installation/">Installation</a>, and the terms of COLMAP on its
+<a href="https://colmap.github.io/license.html">license page</a>. The Gaussian Splatting license permits research and evaluation
+use, and the licenses of the ETH3D data and the Depth Anything 3 model are restricted to noncommercial use.</p>
+<p>The ETH3D data, the pretrained models, and the upstream code are not redistributed. The repository contains the patches,
+and the data and the code are obtained from the sources above. The code of this repository is released under the
+Gaussian Splatting license in <code>LICENSE.md</code> for research use.</p>
+<h2 id="configssplitsjson">configs/splits.json</h2>
+<p>The file has one entry for each of the 13 scenes, with the folder name of the scene as the key.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>photographs</code></td>
+<td>Number of photographs of the scene</td>
+</tr>
+<tr>
+<td><code>train</code></td>
+<td>Indices of the twelve training photographs in the list of photographs sorted by file name, counted from 0</td>
+</tr>
+<tr>
+<td><code>train_images</code></td>
+<td>ETH3D file names of the training photographs in the order of <code>train</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code class="language-json">"office": {
+  "photographs": 26,
+  "train": [0, 2, 5, 7, 9, 11, 14, 16, 18, 20, 23, 25],
+  "train_images": ["DSC_0219.JPG", "DSC_0221.JPG", "DSC_0228.JPG", "DSC_0230.JPG", "DSC_0235.JPG", "DSC_0237.JPG",
+                   "DSC_0240.JPG", "DSC_0242.JPG", "DSC_0248.JPG", "DSC_0250.JPG", "DSC_0253.JPG", "DSC_0255.JPG"]
+}</code></pre>
+<p>All remaining photographs of a scene are evaluation views.</p>
+<h2 id="eth3d-scene-folder">ETH3D scene folder</h2>
+<p>The scripts read the folders below from the two archives of a scene, <code>&lt;scene&gt;_dslr_undistorted.7z</code> and
+<code>&lt;scene&gt;_dslr_scan_eval.7z</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Content</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;scene&gt;/dslr_calibration_undistorted</code></td>
+<td><code>cameras.txt</code>, <code>images.txt</code>, and <code>points3D.txt</code> of the ETH3D calibration</td>
+<td><code>scripts/prepare_eth3d.py</code></td>
+</tr>
+<tr>
+<td><code>&lt;scene&gt;/images/dslr_images_undistorted</code></td>
+<td>Undistorted photographs</td>
+<td><code>scripts/prepare_eth3d.py</code></td>
+</tr>
+<tr>
+<td><code>&lt;scene&gt;/dslr_scan_eval</code></td>
+<td>Laser scans as PLY files with their poses in <code>scan_alignment.mlp</code></td>
+<td><code>scripts/evaluate_eth3d.py</code>, <code>scripts/camera_coverage.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="prepared-scene-folder">Prepared scene folder</h2>
+<p>The script <code>scripts/prepare_eth3d.py</code> writes one folder for each scene.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>images_numbered/&lt;name&gt;.jpg</code></td>
+<td>All photographs of the scene, sorted by file name, numbered from <code>00000000</code>, and downsampled by the factor of <code>--downscale</code></td>
+</tr>
+<tr>
+<td><code>name_map.json</code></td>
+<td>Dictionary from the numbered name to the ETH3D file name</td>
+</tr>
+<tr>
+<td><code>sparse/0/cameras.txt</code></td>
+<td>Camera intrinsics of the ETH3D calibration at the original image size</td>
+</tr>
+<tr>
+<td><code>sparse/0/images.txt</code></td>
+<td>Camera poses of all photographs with the numbered file names</td>
+</tr>
+<tr>
+<td><code>sparse/0/points3D.txt</code></td>
+<td>SfM points of the ETH3D calibration</td>
+</tr>
+<tr>
+<td><code>pair.txt</code></td>
+<td>For each photograph, its index followed by the number of source views with the index and the score of each source view, with at most ten source views</td>
+</tr>
+<tr>
+<td><code>poses_bounds.npy</code></td>
+<td>Array with one row of 17 values for each photograph: the camera pose with the image height, the image width, and the focal length, followed by the near and far depth bounds</td>
+</tr>
+<tr>
+<td><code>split_12.json</code></td>
+<td><code>train</code> with the indices of the training photographs, <code>test</code> with the indices of the evaluation views, and <code>names</code> with the numbered names of all photographs</td>
+</tr>
+<tr>
+<td><code>12_views/dense/fused.ply</code></td>
+<td>Initial points triangulated from the twelve training photographs, with the vertex properties <code>x</code>, <code>y</code>, <code>z</code>, <code>nx</code>, <code>ny</code>, <code>nz</code>, <code>red</code>, <code>green</code>, and <code>blue</code></td>
+</tr>
+</tbody>
+</table>
+<p>The depth bounds of a photograph are 0.9 times the 1st percentile and 1.1 times the 99th percentile of the depth over
+the SfM points of the ETH3D calibration observed in the photograph. The source views of <code>pair.txt</code> are ranked by the
+angles between the viewing rays of the SfM points shared by two photographs.</p>
+<h2 id="depth-prior-files">Depth prior files</h2>
+<p>The script <code>scripts/precompute_depth.py</code> writes one file for each training photograph.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metric_depth/&lt;name&gt;.npy</code></td>
+<td>Metric depth of Depth Anything 3 in meters, an array of type <code>float32</code> with the height and width of the numbered photograph</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-folder">Run folder</h2>
+<p>The command <code>python -m opda.train</code> writes the files below to the folder given by <code>-m</code>. The evaluation scripts add their
+results to the same folder.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Written by</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cfg_args</code></td>
+<td><code>opda.train</code></td>
+<td>Options of the run, read by <code>opda.evaluate_images</code></td>
+</tr>
+<tr>
+<td><code>cameras.json</code></td>
+<td><code>opda.train</code></td>
+<td>Cameras of the scene</td>
+</tr>
+<tr>
+<td><code>input.ply</code></td>
+<td><code>opda.train</code></td>
+<td>Copy of the initial points</td>
+</tr>
+<tr>
+<td><code>log_images/&lt;iteration&gt;.jpg</code></td>
+<td><code>opda.train</code></td>
+<td>Image grid of one training view, written every 500 iterations, with the photograph, the rendered image, the rendered depth, the normals, and further maps</td>
+</tr>
+<tr>
+<td><code>point_cloud/iteration_&lt;n&gt;/point_cloud.ply</code></td>
+<td><code>opda.train</code></td>
+<td>Gaussian primitives at the final iteration and at the iterations of <code>--save_iterations</code></td>
+</tr>
+<tr>
+<td><code>eth3d.json</code></td>
+<td><code>scripts/evaluate_eth3d.py</code></td>
+<td>Evaluation against the ground truth laser scans</td>
+</tr>
+<tr>
+<td><code>images.json</code></td>
+<td><code>opda.evaluate_images</code></td>
+<td>Image quality on the evaluation views</td>
+</tr>
+</tbody>
+</table>
+<p>The codes of 3DGS and 2DGS write <code>point_cloud/iteration_&lt;n&gt;/point_cloud.ply</code> in the same layout, and
+<code>scripts/evaluate_eth3d.py</code> reads this file.</p>
+<h2 id="eth3djson">eth3d.json</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tolerances_m</code></td>
+<td>Distance thresholds in meters: 0.002, 0.005, 0.01, 0.02, 0.025, and 0.05</td>
+</tr>
+<tr>
+<td><code>completeness</code></td>
+<td>Completeness at each distance threshold</td>
+</tr>
+<tr>
+<td><code>accuracy</code></td>
+<td>Accuracy at each distance threshold</td>
+</tr>
+<tr>
+<td><code>f1</code></td>
+<td>F-score at each distance threshold</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>Number of Gaussian centers with finite coordinates passed to the evaluation program</td>
+</tr>
+</tbody>
+</table>
+<h2 id="imagesjson">images.json</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>views</code></td>
+<td>Number of evaluation views</td>
+</tr>
+<tr>
+<td><code>psnr</code></td>
+<td>Mean PSNR over the evaluation views in dB</td>
+</tr>
+<tr>
+<td><code>ssim</code></td>
+<td>Mean SSIM over the evaluation views</td>
+</tr>
+<tr>
+<td><code>lpips</code></td>
+<td>Mean LPIPS over the evaluation views with the VGG network</td>
+</tr>
+</tbody>
+</table>
+<h2 id="camera-coverage-file">Camera coverage file</h2>
+<p>The script <code>scripts/camera_coverage.py</code> writes one JSON file to the path given by <code>--out</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>observed_points</code></td>
+<td>Number of laser scan points observed by at least one training camera</td>
+</tr>
+<tr>
+<td><code>one</code></td>
+<td>Percentage of the observed reference surface seen by one training camera</td>
+</tr>
+<tr>
+<td><code>two</code></td>
+<td>Percentage seen by two training cameras</td>
+</tr>
+<tr>
+<td><code>three_to_four</code></td>
+<td>Percentage seen by three or four training cameras</td>
+</tr>
+<tr>
+<td><code>five_or_more</code></td>
+<td>Percentage seen by five or more training cameras</td>
+</tr>
+<tr>
+<td><code>one_or_two</code></td>
+<td>Percentage seen by one or two training cameras</td>
+</tr>
+<tr>
+<td><code>rho3</code></td>
+<td>Coverage fraction <span class="arithmatex">\(\rho(3)\)</span>, between 0 and 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="output-of-the-statistical-tests">Output of the statistical tests</h2>
+<p>The script <code>scripts/significance.py</code> prints a JSON dictionary with one entry for each method of <code>--compare</code>. The output
+is redirected to a file when it is kept.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>percent</code></td>
+<td>Average relative difference in percent</td>
+</tr>
+<tr>
+<td><code>ci_low</code></td>
+<td>2.5th percentile of the bootstrap replicates</td>
+</tr>
+<tr>
+<td><code>ci_high</code></td>
+<td>97.5th percentile of the bootstrap replicates</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Bootstrap p-value</td>
+</tr>
+<tr>
+<td><code>holm_p</code></td>
+<td>p-value adjusted with the Holm procedure over the methods of <code>--compare</code></td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../api/" class="btn btn-neutral float-left" title="Python interface"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../api/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

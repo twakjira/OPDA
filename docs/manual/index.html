@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Observation-partitioned depth anchoring for surface reconstruction of built environments with sparse-view Gaussian splatting" /><link rel="canonical" href="https://twakjira.github.io/OPDA/manual/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>OPDA documentation</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Home";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/OPDA/manual/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> OPDA documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Home</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-repository-provides">What the repository provides</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#results">Results</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#where-to-start">Where to start</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#license">License</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#citation">Citation</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="method/">Method</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="api/">Python interface</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">OPDA documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Home</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="installation/" class="btn btn-neutral float-right" title="Installation">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="opda">OPDA</h1>
+<p>OPDA (observation-partitioned depth anchoring) is a method for the surface reconstruction of built environments with
+sparse-view Gaussian splatting. A few site photographs provide weak multi-view constraints, and monocular depth predictions
+exhibit scale errors that vary between views. OPDA counts the training cameras that agree with the rendered depth of each
+pixel. The scale of a monocular metric depth prediction is calibrated on the pixels with at least two agreeing cameras,
+and the depth loss is restricted to the remaining pixels. OPDA is implemented with SparseSurf as the backbone.</p>
+<p><img alt="Architecture of OPDA" src="https://twakjira.github.io/OPDA/assets/fig_architecture.jpg" /></p>
+<h2 id="what-the-repository-provides">What the repository provides</h2>
+<p>The code is released in the repository <a href="https://github.com/twakjira/OPDA">twakjira/OPDA</a>. The documentation describes
+the release.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPDA module</td>
+<td><code>opda/anchoring.py</code></td>
+<td>Agreement count, observation partition, anchored scale fit, and depth loss</td>
+</tr>
+<tr>
+<td>Training</td>
+<td><code>opda/train.py</code></td>
+<td>Optimization of SparseSurf with OPDA, run as <code>python -m opda.train</code> inside the patched SparseSurf code</td>
+</tr>
+<tr>
+<td>Image quality</td>
+<td><code>opda/evaluate_images.py</code></td>
+<td>PSNR, SSIM, and LPIPS on the evaluation views</td>
+</tr>
+<tr>
+<td>COLMAP readers</td>
+<td><code>opda/colmap.py</code></td>
+<td>Readers of the calibration files and the training cameras of a prepared scene</td>
+</tr>
+<tr>
+<td>Data preparation</td>
+<td><code>scripts/prepare_eth3d.py</code></td>
+<td>Scene folders, training splits, and initial points from the ETH3D download</td>
+</tr>
+<tr>
+<td>Depth prior</td>
+<td><code>scripts/precompute_depth.py</code></td>
+<td>Metric depth of Depth Anything 3 for the training photographs</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td><code>scripts/evaluate_eth3d.py</code></td>
+<td>Accuracy, completeness, and F-score against the ground truth laser scans</td>
+</tr>
+<tr>
+<td>Camera coverage</td>
+<td><code>scripts/camera_coverage.py</code></td>
+<td>Number of training cameras that observe each laser scan point</td>
+</tr>
+<tr>
+<td>Statistical tests</td>
+<td><code>scripts/significance.py</code></td>
+<td>Average relative differences with the hierarchical bootstrap and the Holm procedure</td>
+</tr>
+<tr>
+<td>Patches</td>
+<td><code>patches/</code></td>
+<td>Changes to the SparseSurf, 2DGS, 3DGS, and ETH3D evaluation code</td>
+</tr>
+<tr>
+<td>Training splits</td>
+<td><code>configs/splits.json</code></td>
+<td>Indices of the twelve training photographs of the 13 ETH3D scenes</td>
+</tr>
+<tr>
+<td>Environments</td>
+<td><code>environment.yml</code>, <code>environment_depth.yml</code></td>
+<td>Conda environments for the reconstruction and for the depth prediction</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results">Results</h2>
+<p>OPDA was evaluated against ground truth laser scans of seven ETH3D scenes with twelve training photographs each, without
+similarity alignment. It attained a mean F-score of 0.443 at 25 mm, compared with 0.385 for SparseSurf, 0.159 for 3DGS,
+and 0.150 for 2DGS. The average increase over SparseSurf was 14.8%, with a 95% confidence interval from 6.0% to 23.7%.
+The F-score of OPDA was significantly higher than that of all three baseline models. Without the partition, the F-score
+was 6.7% lower on average, with a 95% confidence interval from 2.0% to 11.8%. On six held-out ETH3D scenes, the average
+increase over SparseSurf was 44.4%.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Terrace</th>
+<th style="text-align: right;">Pipes</th>
+<th style="text-align: right;">Office</th>
+<th style="text-align: right;">Courtyard</th>
+<th style="text-align: right;">Electro</th>
+<th style="text-align: right;">Facade</th>
+<th style="text-align: right;">Delivery area</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3DGS</td>
+<td style="text-align: right;">0.241</td>
+<td style="text-align: right;">0.220</td>
+<td style="text-align: right;">0.165</td>
+<td style="text-align: right;">0.183</td>
+<td style="text-align: right;">0.058</td>
+<td style="text-align: right;">0.197</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">0.159</td>
+</tr>
+<tr>
+<td>2DGS</td>
+<td style="text-align: right;">0.239</td>
+<td style="text-align: right;">0.201</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.150</td>
+</tr>
+<tr>
+<td>SparseSurf</td>
+<td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.511</td>
+<td style="text-align: right;">0.325</td>
+<td style="text-align: right;">0.396</td>
+<td style="text-align: right;">0.298</td>
+<td style="text-align: right;">0.339</td>
+<td style="text-align: right;">0.190</td>
+<td style="text-align: right;">0.385</td>
+</tr>
+<tr>
+<td>OPDA</td>
+<td style="text-align: right;">0.722</td>
+<td style="text-align: right;">0.577</td>
+<td style="text-align: right;">0.438</td>
+<td style="text-align: right;">0.441</td>
+<td style="text-align: right;">0.373</td>
+<td style="text-align: right;">0.363</td>
+<td style="text-align: right;">0.187</td>
+<td style="text-align: right;">0.443</td>
+</tr>
+</tbody>
+</table>
+<p>The values are F-scores at 25 mm, given as means over three seeds for every method. SparseSurf and OPDA were optimized
+for 7,000 iterations, whereas 3DGS and 2DGS were optimized for their default 30,000 iterations.</p>
+<h2 id="where-to-start">Where to start</h2>
+<ul>
+<li><a href="installation/">Installation</a> sets up the two environments, the upstream code, and the ETH3D evaluation program.</li>
+<li><a href="quickstart/">Quick start</a> reconstructs the office scene and evaluates it against the ground truth laser scans.</li>
+<li><a href="method/">Method</a> summarizes the agreement count, the observation partition, the scale fit, and the depth loss.</li>
+<li><a href="reproduce/">Reproducing the results</a> lists the commands for the data, the four methods, the evaluation, and the statistical tests.</li>
+<li><a href="api/">Python interface</a> documents the functions and classes of the package.</li>
+<li><a href="data/">Data and released files</a> describes the data sources, the terms of use, and the file formats.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>The code builds on SparseSurf and 3D Gaussian splatting, and it is released under the Gaussian Splatting license in
+<code>LICENSE.md</code> for research use. The ETH3D data, the Depth Anything 3 model, and the upstream code are distributed by
+their authors under the terms listed in <a href="data/">Data and released files</a>.</p>
+<h2 id="citation">Citation</h2>
+<pre class="highlight"><code class="language-bibtex">@article{wakjira2026opda,
+    title   = {Observation-partitioned depth anchoring for surface reconstruction
+               of built environments with sparse-view Gaussian splatting},
+    author  = {Wakjira, Tadesse G. and Goshu, Hana L.},
+    journal = {Under Review},
+    year    = {2026}
+}</code></pre>
+<p>The project page is available at <a href="https://twakjira.github.io/OPDA/">twakjira.github.io/OPDA</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="installation/" class="btn btn-neutral float-right" title="Installation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+      <span><a href="installation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-11 22:57:48.572381+00:00
+-->

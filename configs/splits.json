@@ -1,0 +1,67 @@
+{
+  "terrace": {
+    "photographs": 23,
+    "train": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22],
+    "train_images": ["DSC_0259.JPG", "DSC_0261.JPG", "DSC_0263.JPG", "DSC_0266.JPG", "DSC_0268.JPG", "DSC_0270.JPG", "DSC_0272.JPG", "DSC_0274.JPG", "DSC_0276.JPG", "DSC_0278.JPG", "DSC_0283.JPG", "DSC_0285.JPG"]
+  },
+  "pipes": {
+    "photographs": 14,
+    "train": [0, 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13],
+    "train_images": ["DSC_0634.JPG", "DSC_0635.JPG", "DSC_0636.JPG", "DSC_0638.JPG", "DSC_0639.JPG", "DSC_0640.JPG", "DSC_0641.JPG", "DSC_0642.JPG", "DSC_0643.JPG", "DSC_0645.JPG", "DSC_0646.JPG", "DSC_0647.JPG"]
+  },
+  "office": {
+    "photographs": 26,
+    "train": [0, 2, 5, 7, 9, 11, 14, 16, 18, 20, 23, 25],
+    "train_images": ["DSC_0219.JPG", "DSC_0221.JPG", "DSC_0228.JPG", "DSC_0230.JPG", "DSC_0235.JPG", "DSC_0237.JPG", "DSC_0240.JPG", "DSC_0242.JPG", "DSC_0248.JPG", "DSC_0250.JPG", "DSC_0253.JPG", "DSC_0255.JPG"]
+  },
+  "courtyard": {
+    "photographs": 38,
+    "train": [0, 3, 7, 10, 13, 17, 20, 24, 27, 30, 34, 37],
+    "train_images": ["DSC_0286.JPG", "DSC_0289.JPG", "DSC_0293.JPG", "DSC_0296.JPG", "DSC_0299.JPG", "DSC_0303.JPG", "DSC_0306.JPG", "DSC_0310.JPG", "DSC_0313.JPG", "DSC_0316.JPG", "DSC_0320.JPG", "DSC_0323.JPG"]
+  },
+  "electro": {
+    "photographs": 45,
+    "train": [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44],
+    "train_images": ["DSC_9257.JPG", "DSC_9261.JPG", "DSC_9265.JPG", "DSC_9269.JPG", "DSC_9273.JPG", "DSC_9277.JPG", "DSC_9281.JPG", "DSC_9285.JPG", "DSC_9291.JPG", "DSC_9295.JPG", "DSC_9299.JPG", "DSC_9303.JPG"]
+  },
+  "facade": {
+    "photographs": 76,
+    "train": [0, 7, 14, 20, 27, 34, 41, 48, 55, 61, 68, 75],
+    "train_images": ["DSC_0324.JPG", "DSC_0331.JPG", "DSC_0338.JPG", "DSC_0344.JPG", "DSC_0351.JPG", "DSC_0358.JPG", "DSC_0365.JPG", "DSC_0391.JPG", "DSC_0398.JPG", "DSC_0405.JPG", "DSC_0412.JPG", "DSC_0422.JPG"]
+  },
+  "delivery_area": {
+    "photographs": 44,
+    "train": [0, 4, 8, 12, 16, 20, 23, 27, 31, 35, 39, 43],
+    "train_images": ["DSC_0675.JPG", "DSC_0679.JPG", "DSC_0683.JPG", "DSC_0687.JPG", "DSC_0691.JPG", "DSC_0695.JPG", "DSC_0698.JPG", "DSC_0702.JPG", "DSC_0706.JPG", "DSC_0710.JPG", "DSC_0714.JPG", "DSC_0718.JPG"]
+  },
+  "kicker": {
+    "photographs": 31,
+    "train": [0, 3, 5, 8, 11, 14, 16, 19, 22, 25, 27, 30],
+    "train_images": ["DSC_6487.JPG", "DSC_6491.JPG", "DSC_6493.JPG", "DSC_6496.JPG", "DSC_6500.JPG", "DSC_6504.JPG", "DSC_6506.JPG", "DSC_6509.JPG", "DSC_6512.JPG", "DSC_6515.JPG", "DSC_6517.JPG", "DSC_6520.JPG"]
+  },
+  "meadow": {
+    "photographs": 15,
+    "train": [0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 14],
+    "train_images": ["DSC_6535.JPG", "DSC_6536.JPG", "DSC_6538.JPG", "DSC_6539.JPG", "DSC_6540.JPG", "DSC_6541.JPG", "DSC_6548.JPG", "DSC_6553.JPG", "DSC_6556.JPG", "DSC_6557.JPG", "DSC_6559.JPG", "DSC_6560.JPG"]
+  },
+  "playground": {
+    "photographs": 38,
+    "train": [0, 3, 7, 10, 13, 17, 20, 24, 27, 30, 34, 37],
+    "train_images": ["DSC_0567.JPG", "DSC_0570.JPG", "DSC_0574.JPG", "DSC_0577.JPG", "DSC_0580.JPG", "DSC_0584.JPG", "DSC_0587.JPG", "DSC_0591.JPG", "DSC_0594.JPG", "DSC_0597.JPG", "DSC_0603.JPG", "DSC_0606.JPG"]
+  },
+  "relief": {
+    "photographs": 31,
+    "train": [0, 3, 5, 8, 11, 14, 16, 19, 22, 25, 27, 30],
+    "train_images": ["DSC_0427.JPG", "DSC_0430.JPG", "DSC_0432.JPG", "DSC_0435.JPG", "DSC_0438.JPG", "DSC_0441.JPG", "DSC_0443.JPG", "DSC_0446.JPG", "DSC_0449.JPG", "DSC_0452.JPG", "DSC_0454.JPG", "DSC_0457.JPG"]
+  },
+  "relief_2": {
+    "photographs": 31,
+    "train": [0, 3, 5, 8, 11, 14, 16, 19, 22, 25, 27, 30],
+    "train_images": ["DSC_0458.JPG", "DSC_0461.JPG", "DSC_0463.JPG", "DSC_0466.JPG", "DSC_0469.JPG", "DSC_0472.JPG", "DSC_0474.JPG", "DSC_0477.JPG", "DSC_0481.JPG", "DSC_0484.JPG", "DSC_0486.JPG", "DSC_0489.JPG"]
+  },
+  "terrains": {
+    "photographs": 42,
+    "train": [0, 4, 7, 11, 15, 19, 22, 26, 30, 34, 37, 41],
+    "train_images": ["DSC_0614.JPG", "DSC_0618.JPG", "DSC_0622.JPG", "DSC_0626.JPG", "DSC_0630.JPG", "DSC_0649.JPG", "DSC_0652.JPG", "DSC_0656.JPG", "DSC_0660.JPG", "DSC_0664.JPG", "DSC_0667.JPG", "DSC_0671.JPG"]
+  }
+}

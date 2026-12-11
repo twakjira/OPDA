@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/OPDA/manual/reproduce/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Reproducing the results - OPDA documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Reproducing the results";
+        var mkdocs_page_input_path = "reproduce.md";
+        var mkdocs_page_url = "/OPDA/manual/reproduce/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OPDA documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Reproducing the results</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-data">1. Data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-depth-prior">2. Depth prior</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-reconstruction-with-the-four-methods">3. Reconstruction with the four methods</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-evaluation-against-the-ground-truth-laser-scans">4. Evaluation against the ground truth laser scans</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-image-quality-on-the-evaluation-views">5. Image quality on the evaluation views</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-statistical-tests">6. Statistical tests</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#main-comparison">Main comparison</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#distance-thresholds">Distance thresholds</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ablation-study">Ablation study</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#image-quality">Image quality</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#held-out-scenes">Held-out scenes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#2dgs-with-the-opda-loss">2DGS with the OPDA loss</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-camera-coverage">7. Camera coverage</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">Python interface</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OPDA documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Reproducing the results</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../method/" class="btn btn-neutral float-left" title="Method"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../api/" class="btn btn-neutral float-right" title="Python interface">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="reproducing-the-results">Reproducing the results</h1>
+<p>The commands below use the environments of <a href="../installation/">Installation</a> and the variables <code>OPDA</code>, <code>ETH3D_ROOT</code>,
+<code>DATA</code>, <code>OUT</code>, and <code>PYTHONPATH</code> of <a href="../quickstart/">Quick start</a>. Three more variables list the scenes and the executable
+of the ETH3D evaluation program.</p>
+<pre class="highlight"><code class="language-bash">SCENES="terrace pipes office courtyard electro facade delivery_area"
+HELDOUT="kicker meadow playground relief relief_2 terrains"
+EVALUATOR=/path/to/multi-view-evaluation/build/ETH3DMultiViewEvaluation</code></pre>
+<p>Every run is stored as <code>$OUT/&lt;scene&gt;/&lt;method&gt;/seed&lt;r&gt;</code>. The statistical tests read the names of the method folders from
+their options, and this page uses the names below.</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Configuration</th>
+<th>Command</th>
+<th style="text-align: right;">Iterations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>opda</code></td>
+<td>OPDA</td>
+<td><code>python -m opda.train --method opda</code> in the SparseSurf code</td>
+<td style="text-align: right;">7,000</td>
+</tr>
+<tr>
+<td><code>sparsesurf</code></td>
+<td>SparseSurf</td>
+<td><code>python -m opda.train --method sparsesurf</code> in the SparseSurf code</td>
+<td style="text-align: right;">7,000</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td>Scale fit and depth loss on all valid pixels</td>
+<td><code>python -m opda.train --method global</code> in the SparseSurf code</td>
+<td style="text-align: right;">7,000</td>
+</tr>
+<tr>
+<td><code>3dgs</code></td>
+<td>3DGS</td>
+<td><code>python train.py</code> in the 3DGS code</td>
+<td style="text-align: right;">30,000</td>
+</tr>
+<tr>
+<td><code>2dgs</code></td>
+<td>2DGS</td>
+<td><code>python train.py</code> in the 2DGS code</td>
+<td style="text-align: right;">30,000</td>
+</tr>
+<tr>
+<td><code>2dgs_opda</code></td>
+<td>2DGS with the OPDA loss</td>
+<td><code>python train.py --opda</code> in the 2DGS code</td>
+<td style="text-align: right;">30,000</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-data">1. Data</h2>
+<p>The experiments use the 13 scenes of the ETH3D high-resolution multi-view benchmark with public laser scans. Seven scenes
+form the main comparison, and six scenes are held out.</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Folder</th>
+<th>Setting</th>
+<th style="text-align: right;">Photographs</th>
+<th style="text-align: right;">Evaluation views</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terrace</td>
+<td><code>terrace</code></td>
+<td>Outdoor terrace</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">11</td>
+<td>Main comparison</td>
+</tr>
+<tr>
+<td>Pipes</td>
+<td><code>pipes</code></td>
+<td>Industrial hall</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">2</td>
+<td>Main comparison</td>
+</tr>
+<tr>
+<td>Office</td>
+<td><code>office</code></td>
+<td>Office interior</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">14</td>
+<td>Main comparison</td>
+</tr>
+<tr>
+<td>Courtyard</td>
+<td><code>courtyard</code></td>
+<td>Exterior courtyard</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">26</td>
+<td>Main comparison</td>
+</tr>
+<tr>
+<td>Electro</td>
+<td><code>electro</code></td>
+<td>Building exterior</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">33</td>
+<td>Main comparison</td>
+</tr>
+<tr>
+<td>Facade</td>
+<td><code>facade</code></td>
+<td>Building facade</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">64</td>
+<td>Main comparison</td>
+</tr>
+<tr>
+<td>Delivery area</td>
+<td><code>delivery_area</code></td>
+<td>Industrial hall</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">32</td>
+<td>Main comparison</td>
+</tr>
+<tr>
+<td>Kicker</td>
+<td><code>kicker</code></td>
+<td>Interior room</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">19</td>
+<td>Held-out scene</td>
+</tr>
+<tr>
+<td>Meadow</td>
+<td><code>meadow</code></td>
+<td>Building exterior</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3</td>
+<td>Held-out scene</td>
+</tr>
+<tr>
+<td>Playground</td>
+<td><code>playground</code></td>
+<td>Outdoor playground</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">26</td>
+<td>Held-out scene</td>
+</tr>
+<tr>
+<td>Relief</td>
+<td><code>relief</code></td>
+<td>Interior relief</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">19</td>
+<td>Held-out scene</td>
+</tr>
+<tr>
+<td>Relief 2</td>
+<td><code>relief_2</code></td>
+<td>Interior relief</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">19</td>
+<td>Held-out scene</td>
+</tr>
+<tr>
+<td>Terrains</td>
+<td><code>terrains</code></td>
+<td>Interior wall</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">30</td>
+<td>Held-out scene</td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code class="language-bash">mkdir -p $ETH3D_ROOT
+cd $ETH3D_ROOT
+for scene in $SCENES $HELDOUT; do
+  wget https://www.eth3d.net/data/${scene}_dslr_undistorted.7z
+  wget https://www.eth3d.net/data/${scene}_dslr_scan_eval.7z
+  7z x ${scene}_dslr_undistorted.7z
+  7z x ${scene}_dslr_scan_eval.7z
+done
+
+conda activate opda
+python $OPDA/scripts/prepare_eth3d.py --eth3d $ETH3D_ROOT --out $DATA</code></pre>
+<p>Without <code>--scenes</code>, the script prepares the 13 scenes. Twelve training photographs of each scene are listed in
+<code>configs/splits.json</code>, selected at approximately uniform intervals from the ordered image list. The same training
+photographs are used for every method, and all remaining photographs are reserved for evaluation. The script compares the
+file names of the download with the file names in <code>configs/splits.json</code> and stops when they differ. The initial points
+are triangulated with COLMAP from the twelve training photographs alone, with SIFT features, exhaustive matching, and the
+camera poses of the ETH3D calibration. The photographs are downsampled by a factor of four to approximately 1,550 by
+1,035 pixels.</p>
+<h2 id="2-depth-prior">2. Depth prior</h2>
+<pre class="highlight"><code class="language-bash">conda activate opda_depth
+cd $DATA
+python $OPDA/scripts/precompute_depth.py $SCENES $HELDOUT</code></pre>
+<p>The script writes the metric depth of the twelve training photographs of each scene to <code>$DATA/&lt;scene&gt;/metric_depth</code>. The
+depth prior is read by OPDA, by the configuration <code>global</code>, and by 2DGS with the OPDA loss.</p>
+<h2 id="3-reconstruction-with-the-four-methods">3. Reconstruction with the four methods</h2>
+<p>Every method is trained with the seeds 0, 1, and 2, and the runs are paired by seed across the configurations. All
+methods use the same training photographs, initial points, and camera poses, with the principal point of the ETH3D
+calibration.</p>
+<p>SparseSurf and OPDA are trained on the seven scenes and on the six held-out scenes. The commands are started from the
+folder of the patched SparseSurf code.</p>
+<pre class="highlight"><code class="language-bash">conda activate opda
+cd /path/to/SparseSurf
+for scene in $SCENES $HELDOUT; do
+  for method in sparsesurf opda; do
+    for seed in 0 1 2; do
+      python -m opda.train -s $DATA/$scene -m $OUT/$scene/$method/seed$seed --images images_numbered \
+          --resolution 1 --n_views 12 --eval --method $method --seed $seed --quiet
+    done
+  done
+done</code></pre>
+<p>The ablation study uses the configuration <code>global</code> on the seven scenes. In this configuration, the scale is fitted on all
+valid pixels, and the depth loss is applied to all valid pixels with a predicted depth greater than <span class="arithmatex">\(10^{-3}\)</span> m. The
+monocular prior, the loss, the schedule, and the remaining settings are those of OPDA.</p>
+<pre class="highlight"><code class="language-bash">for scene in $SCENES; do
+  for seed in 0 1 2; do
+    python -m opda.train -s $DATA/$scene -m $OUT/$scene/global/seed$seed --images images_numbered \
+        --resolution 1 --n_views 12 --eval --method global --seed $seed --quiet
+  done
+done</code></pre>
+<p>3DGS is trained on the seven scenes from the folder of the patched 3DGS code.</p>
+<pre class="highlight"><code class="language-bash">cd /path/to/gaussian-splatting
+for scene in $SCENES; do
+  for seed in 0 1 2; do
+    python train.py -s $DATA/$scene -m $OUT/$scene/3dgs/seed$seed --images images_numbered \
+        --resolution 1 --n_views 12 --seed $seed --quiet
+  done
+done</code></pre>
+<p>2DGS is trained on the seven scenes without and with the OPDA loss from the folder of the patched 2DGS code.</p>
+<pre class="highlight"><code class="language-bash">cd /path/to/2d-gaussian-splatting
+for scene in $SCENES; do
+  for seed in 0 1 2; do
+    python train.py -s $DATA/$scene -m $OUT/$scene/2dgs/seed$seed --images images_numbered \
+        --resolution 1 --n_views 12 --seed $seed --quiet
+    python train.py -s $DATA/$scene -m $OUT/$scene/2dgs_opda/seed$seed --images images_numbered \
+        --resolution 1 --n_views 12 --seed $seed --opda --quiet
+  done
+done</code></pre>
+<p>The patches add the options below to <code>train.py</code> of 3DGS and 2DGS. The remaining options keep the default values of each
+method.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--n_views</code></td>
+<td>0</td>
+<td>Number of training photographs, where a positive value selects <code>split_&lt;n_views&gt;.json</code> and the initial points <code>&lt;n_views&gt;_views/dense/fused.ply</code></td>
+</tr>
+<tr>
+<td><code>--seed</code></td>
+<td>0</td>
+<td>Random seed</td>
+</tr>
+<tr>
+<td><code>--opda</code></td>
+<td>off</td>
+<td>2DGS only, adds the OPDA loss with the settings of <a href="../method/">Method</a></td>
+</tr>
+</tbody>
+</table>
+<p>3DGS and 2DGS run for their default 30,000 iterations and save the Gaussian primitives at iterations 7,000 and 30,000.
+Both codes open a viewer socket on port 6009, and runs in parallel on one machine receive different values of <code>--port</code>.
+The three codes train on the first visible GPU, selected with the environment variable <code>CUDA_VISIBLE_DEVICES</code>.</p>
+<h2 id="4-evaluation-against-the-ground-truth-laser-scans">4. Evaluation against the ground truth laser scans</h2>
+<pre class="highlight"><code class="language-bash">conda activate opda
+for run in $OUT/*/*/seed*; do
+  scene=$(basename $(dirname $(dirname $run)))
+  python $OPDA/scripts/evaluate_eth3d.py -m $run --scan $ETH3D_ROOT/$scene --evaluator $EVALUATOR
+done</code></pre>
+<p>The reconstructed point set of every method consists of the Gaussian centers with finite coordinates at the last saved
+iteration. The ETH3D evaluation program computes the accuracy, the completeness, and the F-score at distance thresholds of
+2, 5, 10, 20, 25, and 50 mm, with 25 mm as the principal threshold. The default parameters of the program are used, and
+no similarity alignment or cropping is applied. The result of each run is written to <code>eth3d.json</code> in the folder of the
+run, with the fields described in <a href="../quickstart/">Quick start</a>.</p>
+<p>The mean and the sample standard deviation of the F-score at 25 mm over the seeds are obtained from the result files.</p>
+<pre class="highlight"><code class="language-bash">python - $OUT &lt;&lt;'EOF'
+import json
+import sys
+from pathlib import Path
+from statistics import mean, stdev
+
+root = Path(sys.argv[1])
+for scene in sorted(p for p in root.iterdir() if p.is_dir()):
+    for method in sorted(p for p in scene.iterdir() if p.is_dir()):
+        scores = []
+        for run in sorted(method.glob("seed*")):
+            result = json.loads((run / "eth3d.json").read_text())
+            scores.append(result["f1"][result["tolerances_m"].index(0.025)])
+        print(scene.name, method.name, round(mean(scores), 3), round(stdev(scores), 3))
+EOF</code></pre>
+<p>The reported means of the four methods for the seven scenes are listed on the <a href="../">Home</a> page.</p>
+<h2 id="5-image-quality-on-the-evaluation-views">5. Image quality on the evaluation views</h2>
+<pre class="highlight"><code class="language-bash">cd /path/to/SparseSurf
+for scene in $SCENES; do
+  for method in sparsesurf opda; do
+    for seed in 0 1 2; do
+      python -m opda.evaluate_images -m $OUT/$scene/$method/seed$seed
+    done
+  done
+done</code></pre>
+<p>The command loads the Gaussian primitives of the last saved iteration, renders the evaluation views on the GPU, and
+compares the rendered images with the photographs. The options of the run are read from <code>cfg_args</code>, and the LPIPS weights
+are downloaded at the first use. The result is written to <code>images.json</code> in the folder of the run.</p>
+<table>
+<thead>
+<tr>
+<th>Field of <code>images.json</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>views</code></td>
+<td>Number of evaluation views</td>
+</tr>
+<tr>
+<td><code>psnr</code></td>
+<td>Mean PSNR over the evaluation views in dB</td>
+</tr>
+<tr>
+<td><code>ssim</code></td>
+<td>Mean SSIM over the evaluation views</td>
+</tr>
+<tr>
+<td><code>lpips</code></td>
+<td>Mean LPIPS over the evaluation views with the VGG network</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">PSNR (dB)</th>
+<th style="text-align: right;">SSIM</th>
+<th style="text-align: right;">LPIPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SparseSurf</td>
+<td style="text-align: right;">16.43</td>
+<td style="text-align: right;">0.652</td>
+<td style="text-align: right;">0.439</td>
+</tr>
+<tr>
+<td>OPDA</td>
+<td style="text-align: right;">16.79</td>
+<td style="text-align: right;">0.666</td>
+<td style="text-align: right;">0.427</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the reported means over the seven scenes and three seeds.</p>
+<h2 id="6-statistical-tests">6. Statistical tests</h2>
+<p>The script <code>scripts/significance.py</code> compares one method with one or more other methods over a list of scenes. For each
+scene, the relative difference of every seed is computed in percent with respect to the mean of the compared method over
+the seeds, with the runs paired by seed. The average over the scenes assigns equal weight to each scene. The bootstrap is
+applied hierarchically in 20,000 replicates, where the scenes are drawn with replacement and the seeds are drawn with
+replacement within each drawn scene. The 2.5th and 97.5th percentiles of the replicates define the 95% confidence
+interval. The p-value is twice the smaller of the fractions of replicates not above zero and not below zero, with a
+minimum of 1/20,000, and the p-values of one call are adjusted with the Holm procedure over the methods of <code>--compare</code>.
+A difference is considered significant when the adjusted p-value is below 0.05.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--root</code></td>
+<td>required</td>
+<td>Folder with the runs, <code>$OUT</code></td>
+</tr>
+<tr>
+<td><code>--method</code></td>
+<td><code>opda</code></td>
+<td>Folder name of the evaluated method</td>
+</tr>
+<tr>
+<td><code>--compare</code></td>
+<td>required</td>
+<td>Folder names of the compared methods</td>
+</tr>
+<tr>
+<td><code>--scenes</code></td>
+<td>the seven scenes of the main comparison</td>
+<td>Scenes of the test</td>
+</tr>
+<tr>
+<td><code>--metric</code></td>
+<td><code>f1</code></td>
+<td><code>f1</code>, <code>accuracy</code>, or <code>completeness</code> from <code>eth3d.json</code>, and <code>psnr</code>, <code>ssim</code>, or <code>lpips</code> from <code>images.json</code></td>
+</tr>
+<tr>
+<td><code>--threshold</code></td>
+<td>25</td>
+<td>Distance threshold in mm for <code>f1</code>, <code>accuracy</code>, and <code>completeness</code></td>
+</tr>
+<tr>
+<td><code>--decrease</code></td>
+<td>off</td>
+<td>Reports the decrease of the compared method with respect to the mean of the evaluated method</td>
+</tr>
+</tbody>
+</table>
+<p>The script prints one entry for each compared method.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>percent</code></td>
+<td>Average relative difference in percent</td>
+</tr>
+<tr>
+<td><code>ci_low</code>, <code>ci_high</code></td>
+<td>Bounds of the 95% confidence interval in percent</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Bootstrap p-value</td>
+</tr>
+<tr>
+<td><code>holm_p</code></td>
+<td>p-value adjusted with the Holm procedure</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>lpips</code>, the script reports the relative decrease of the evaluated method.</p>
+<h3 id="main-comparison">Main comparison</h3>
+<pre class="highlight"><code class="language-bash">python $OPDA/scripts/significance.py --root $OUT --compare sparsesurf 3dgs 2dgs
+python $OPDA/scripts/significance.py --root $OUT --compare sparsesurf 3dgs 2dgs --metric accuracy
+python $OPDA/scripts/significance.py --root $OUT --compare sparsesurf 3dgs 2dgs --metric completeness</code></pre>
+<p>The first command tests the F-score of OPDA at 25 mm against the three baseline models on the seven scenes. The reported
+values are listed below.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Baseline model</th>
+<th style="text-align: right;">Increase (%)</th>
+<th>95% confidence interval (%)</th>
+<th>Adjusted p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-score</td>
+<td>3DGS</td>
+<td style="text-align: right;">221.9</td>
+<td>139.9 to 338.4</td>
+<td>below 0.001</td>
+</tr>
+<tr>
+<td>F-score</td>
+<td>2DGS</td>
+<td style="text-align: right;">235.9</td>
+<td>156.6 to 336.5</td>
+<td>below 0.001</td>
+</tr>
+<tr>
+<td>F-score</td>
+<td>SparseSurf</td>
+<td style="text-align: right;">14.8</td>
+<td>6.0 to 23.7</td>
+<td>0.002</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>3DGS</td>
+<td style="text-align: right;">152.5</td>
+<td>104.7 to 222.2</td>
+<td>below 0.001</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>2DGS</td>
+<td style="text-align: right;">157.3</td>
+<td>112.6 to 208.9</td>
+<td>below 0.001</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>SparseSurf</td>
+<td style="text-align: right;">10.7</td>
+<td>0.7 to 19.0</td>
+<td>0.036</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>3DGS</td>
+<td style="text-align: right;">271.8</td>
+<td>160.1 to 414.0</td>
+<td>below 0.001</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>2DGS</td>
+<td style="text-align: right;">292.6</td>
+<td>182.2 to 425.4</td>
+<td>below 0.001</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>SparseSurf</td>
+<td style="text-align: right;">17.6</td>
+<td>9.0 to 27.9</td>
+<td>below 0.001</td>
+</tr>
+</tbody>
+</table>
+<h3 id="distance-thresholds">Distance thresholds</h3>
+<pre class="highlight"><code class="language-bash">for threshold in 2 5 10 20 25 50; do
+  python $OPDA/scripts/significance.py --root $OUT --compare sparsesurf --threshold $threshold
+done</code></pre>
+<table>
+<thead>
+<tr>
+<th>Distance threshold (mm)</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">20</th>
+<th style="text-align: right;">25</th>
+<th style="text-align: right;">50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean F-score of SparseSurf</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">0.092</td>
+<td style="text-align: right;">0.207</td>
+<td style="text-align: right;">0.346</td>
+<td style="text-align: right;">0.385</td>
+<td style="text-align: right;">0.476</td>
+</tr>
+<tr>
+<td>Mean F-score of OPDA</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.106</td>
+<td style="text-align: right;">0.240</td>
+<td style="text-align: right;">0.399</td>
+<td style="text-align: right;">0.443</td>
+<td style="text-align: right;">0.548</td>
+</tr>
+<tr>
+<td>F-score increase (%)</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">13.7</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">15.2</td>
+</tr>
+<tr>
+<td>Lower bound of the 95% confidence interval (%)</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">7.3</td>
+</tr>
+<tr>
+<td>Upper bound of the 95% confidence interval (%)</td>
+<td style="text-align: right;">19.1</td>
+<td style="text-align: right;">21.1</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">23.5</td>
+<td style="text-align: right;">23.7</td>
+<td style="text-align: right;">23.5</td>
+</tr>
+</tbody>
+</table>
+<p>The F-score of OPDA over the seven scenes was significantly higher than that of SparseSurf at every distance threshold
+from 2 to 50 mm.</p>
+<h3 id="ablation-study">Ablation study</h3>
+<pre class="highlight"><code class="language-bash">python $OPDA/scripts/significance.py --root $OUT --compare global --decrease</code></pre>
+<p>The command tests the F-score decrease of the configuration <code>global</code> with respect to OPDA at 25 mm. The configuration
+attained a mean F-score of 0.414 over the seven scenes, compared with 0.443 for OPDA. The reported average decrease was
+6.7%, with a 95% confidence interval from 2.0% to 11.8% and a p-value of 0.003.</p>
+<h3 id="image-quality">Image quality</h3>
+<pre class="highlight"><code class="language-bash">for metric in psnr ssim lpips; do
+  python $OPDA/scripts/significance.py --root $OUT --compare sparsesurf --metric $metric
+done</code></pre>
+<p>The reported average increase of OPDA over SparseSurf was 2.2% in PSNR, with a 95% confidence interval from 0.4% to 4.4%,
+and 2.3% in SSIM, with a 95% confidence interval from 0.3% to 4.8%. The LPIPS decreased by 3.2% on average, with a 95%
+confidence interval from 0.3% to 6.7%.</p>
+<h3 id="held-out-scenes">Held-out scenes</h3>
+<pre class="highlight"><code class="language-bash">python $OPDA/scripts/significance.py --root $OUT --compare sparsesurf --scenes $HELDOUT</code></pre>
+<p>The settings of OPDA were fixed before the held-out scenes were evaluated. The options <code>--metric accuracy</code> and
+<code>--metric completeness</code> give the tests of the other two metrics.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Kicker</th>
+<th style="text-align: right;">Meadow</th>
+<th style="text-align: right;">Playground</th>
+<th style="text-align: right;">Relief</th>
+<th style="text-align: right;">Relief 2</th>
+<th style="text-align: right;">Terrains</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SparseSurf</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">0.537</td>
+<td style="text-align: right;">0.201</td>
+<td style="text-align: right;">0.336</td>
+<td style="text-align: right;">0.339</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.265</td>
+</tr>
+<tr>
+<td>OPDA</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.578</td>
+<td style="text-align: right;">0.233</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">0.419</td>
+<td style="text-align: right;">0.236</td>
+<td style="text-align: right;">0.333</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the reported F-scores at 25 mm as means over three seeds. The average F-score increase was 44.4%, with a
+95% confidence interval from 15.0% to 84.9%. The average accuracy increase was 39.4%, with a 95% confidence interval from
+7.9% to 89.5%, and the average completeness increase was 42.8%, with a 95% confidence interval from 17.6% to 76.4%.</p>
+<h3 id="2dgs-with-the-opda-loss">2DGS with the OPDA loss</h3>
+<pre class="highlight"><code class="language-bash">python $OPDA/scripts/significance.py --root $OUT --method 2dgs_opda --compare 2dgs</code></pre>
+<p>The script pairs the runs by the seeds that are available for both configurations. For the facade, both configurations
+are compared with the seeds 0 and 1.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Terrace</th>
+<th style="text-align: right;">Pipes</th>
+<th style="text-align: right;">Office</th>
+<th style="text-align: right;">Courtyard</th>
+<th style="text-align: right;">Electro</th>
+<th style="text-align: right;">Facade</th>
+<th style="text-align: right;">Delivery area</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2DGS</td>
+<td style="text-align: right;">0.239</td>
+<td style="text-align: right;">0.201</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.181</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.150</td>
+</tr>
+<tr>
+<td>2DGS with the OPDA loss</td>
+<td style="text-align: right;">0.329</td>
+<td style="text-align: right;">0.291</td>
+<td style="text-align: right;">0.219</td>
+<td style="text-align: right;">0.227</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">0.206</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">0.202</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the reported F-scores at 25 mm. The average F-score increase was 35.6%, with a 95% confidence interval
+from 21.9% to 50.2%. The average accuracy increase was 34.2%, with a 95% confidence interval from 18.3% to 54.7%, and the
+average completeness increase was 38.8%, with a 95% confidence interval from 20.4% to 59.0%.</p>
+<h2 id="7-camera-coverage">7. Camera coverage</h2>
+<pre class="highlight"><code class="language-bash">for scene in $SCENES; do
+  python $OPDA/scripts/camera_coverage.py --scene $DATA/$scene --scan $ETH3D_ROOT/$scene --out coverage_$scene.json
+done</code></pre>
+<p>The script counts the training cameras that observe each laser scan point, as described in <a href="../method/">Method</a>. It reads
+the training cameras and the depth bounds from the prepared scene, and the laser scans from <code>dslr_scan_eval</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--scene</code></td>
+<td>required</td>
+<td>Prepared scene folder</td>
+</tr>
+<tr>
+<td><code>--scan</code></td>
+<td>required</td>
+<td>ETH3D scene folder with <code>dslr_scan_eval</code></td>
+</tr>
+<tr>
+<td><code>--n_views</code></td>
+<td>12</td>
+<td>Number of training photographs</td>
+</tr>
+<tr>
+<td><code>--device</code></td>
+<td><code>cuda</code></td>
+<td>Device of the computation, <code>cuda</code> or <code>cpu</code></td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>required</td>
+<td>Output file</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Field of the output file</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>observed_points</code></td>
+<td>Number of scan points observed by at least one training camera</td>
+</tr>
+<tr>
+<td><code>one</code>, <code>two</code>, <code>three_to_four</code>, <code>five_or_more</code></td>
+<td>Percentage of the observed reference surface seen by one, two, three to four, and five or more training cameras</td>
+</tr>
+<tr>
+<td><code>one_or_two</code></td>
+<td>Percentage of the observed reference surface seen by one or two training cameras</td>
+</tr>
+<tr>
+<td><code>rho3</code></td>
+<td>Coverage fraction <span class="arithmatex">\(\rho(3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The reported values for the seven scenes are listed below.</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th style="text-align: right;">1 camera (%)</th>
+<th style="text-align: right;">2 cameras (%)</th>
+<th style="text-align: right;">3 to 4 cameras (%)</th>
+<th style="text-align: right;">5 or more cameras (%)</th>
+<th style="text-align: right;">1 or 2 cameras (%)</th>
+<th style="text-align: right;"><span class="arithmatex">\(\rho(3)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terrace</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">6.1</td>
+<td style="text-align: right;">83.2</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">0.931</td>
+</tr>
+<tr>
+<td>Pipes</td>
+<td style="text-align: right;">21.5</td>
+<td style="text-align: right;">30.1</td>
+<td style="text-align: right;">31.1</td>
+<td style="text-align: right;">17.4</td>
+<td style="text-align: right;">51.6</td>
+<td style="text-align: right;">0.510</td>
+</tr>
+<tr>
+<td>Courtyard</td>
+<td style="text-align: right;">26.6</td>
+<td style="text-align: right;">36.5</td>
+<td style="text-align: right;">27.8</td>
+<td style="text-align: right;">9.1</td>
+<td style="text-align: right;">63.2</td>
+<td style="text-align: right;">0.380</td>
+</tr>
+<tr>
+<td>Facade</td>
+<td style="text-align: right;">35.5</td>
+<td style="text-align: right;">33.2</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">68.7</td>
+<td style="text-align: right;">0.324</td>
+</tr>
+<tr>
+<td>Electro</td>
+<td style="text-align: right;">28.5</td>
+<td style="text-align: right;">42.0</td>
+<td style="text-align: right;">27.9</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">70.5</td>
+<td style="text-align: right;">0.313</td>
+</tr>
+<tr>
+<td>Office</td>
+<td style="text-align: right;">51.8</td>
+<td style="text-align: right;">27.5</td>
+<td style="text-align: right;">11.9</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">79.4</td>
+<td style="text-align: right;">0.226</td>
+</tr>
+<tr>
+<td>Delivery area</td>
+<td style="text-align: right;">58.9</td>
+<td style="text-align: right;">29.0</td>
+<td style="text-align: right;">12.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">87.9</td>
+<td style="text-align: right;">0.139</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../method/" class="btn btn-neutral float-left" title="Method"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../api/" class="btn btn-neutral float-right" title="Python interface">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../method/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../api/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://twakjira.github.io/OPDA/manual/api/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Python interface - OPDA documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Python interface";
+        var mkdocs_page_input_path = "api.md";
+        var mkdocs_page_url = "/OPDA/manual/api/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OPDA documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quickstart/">Quick start</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../method/">Method</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reproduce/">Reproducing the results</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Python interface</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#camera-objects">Camera objects</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#opdaanchoringintrinsics">opda.anchoring.intrinsics</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#opdaanchoringagreement_count">opda.anchoring.agreement_count</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#opdaanchoringdepthanchoring">opda.anchoring.DepthAnchoring</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#use-in-a-training-loop">Use in a training loop</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#opdacolmap">opda.colmap</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../data/">Data and released files</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OPDA documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Python interface</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+    <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Breadcrumb Navigation">
+        <a href="../reproduce/" class="btn btn-neutral float-left" title="Reproducing the results"><span class="icon icon-circle-arrow-left" aria-hidden="true"></span> Previous</a>
+        <a href="../data/" class="btn btn-neutral float-right" title="Data and released files">Next <span class="icon icon-circle-arrow-right" aria-hidden="true"></span></a>
+    </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="python-interface">Python interface</h1>
+<p>The package <code>opda</code> is imported from the source folder after the repository is added to <code>PYTHONPATH</code> (see
+<a href="../installation/">Installation</a>). The package requires PyTorch and NumPy. The names <code>DepthAnchoring</code>, <code>agreement_count</code>,
+and <code>intrinsics</code> of <code>opda.anchoring</code> are also available from the package <code>opda</code>.</p>
+<h2 id="camera-objects">Camera objects</h2>
+<p>The functions of <code>opda.anchoring</code> read the attributes below from a camera object. The camera classes of SparseSurf and
+2DGS provide them after the patches are applied.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image_name</code></td>
+<td>Name of the photograph, selecting the file of the depth prior</td>
+</tr>
+<tr>
+<td><code>image_width</code>, <code>image_height</code></td>
+<td>Image size in pixels</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>Rotation matrix of size 3 by 3, the transpose of the rotation from world to camera coordinates</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>Translation vector from world to camera coordinates</td>
+</tr>
+<tr>
+<td><code>Fx</code>, <code>Fy</code>, <code>Cx</code>, <code>Cy</code></td>
+<td>Focal lengths and principal point in pixels</td>
+</tr>
+<tr>
+<td><code>FoVx</code>, <code>FoVy</code></td>
+<td>Fields of view in radians, used when <code>Fx</code> is not available</td>
+</tr>
+<tr>
+<td><code>cx_ratio</code>, <code>cy_ratio</code></td>
+<td>Principal point divided by the image width and height, used with the fields of view, with 0.5 when not available</td>
+</tr>
+</tbody>
+</table>
+<h2 id="opdaanchoringintrinsics">opda.anchoring.intrinsics</h2>
+<pre class="highlight"><code class="language-python">intrinsics(camera)</code></pre>
+<p>Returns the tuple <code>(fx, fy, cx, cy, width, height)</code> of a camera object, with the focal lengths and the principal point in
+pixels.</p>
+<h2 id="opdaanchoringagreement_count">opda.anchoring.agreement_count</h2>
+<pre class="highlight"><code class="language-python">agreement_count(depth, camera, others, other_depths, rel_tol=0.02, abs_tol=0.02)</code></pre>
+<p>Counts for each pixel the other cameras that agree with the rendered depth (see <a href="../method/">Method</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>depth</code></td>
+<td>required</td>
+<td>Rendered depth of the camera in meters, a tensor of shape <code>(H, W)</code></td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>required</td>
+<td>Camera object of the rendered depth</td>
+</tr>
+<tr>
+<td><code>others</code></td>
+<td>required</td>
+<td>List of the other training cameras</td>
+</tr>
+<tr>
+<td><code>other_depths</code></td>
+<td>required</td>
+<td>List of the rendered depths of the other cameras, in the order of <code>others</code></td>
+</tr>
+<tr>
+<td><code>rel_tol</code></td>
+<td>0.02</td>
+<td>Relative tolerance <span class="arithmatex">\(\tau_r\)</span></td>
+</tr>
+<tr>
+<td><code>abs_tol</code></td>
+<td>0.02</td>
+<td>Minimum tolerance <span class="arithmatex">\(\tau_a\)</span> in meters</td>
+</tr>
+</tbody>
+</table>
+<p>The output is a tensor of shape <code>(H, W)</code> and type <code>torch.int16</code> on the device of <code>depth</code>. The function runs without
+gradient propagation.</p>
+<h2 id="opdaanchoringdepthanchoring">opda.anchoring.DepthAnchoring</h2>
+<pre class="highlight"><code class="language-python">DepthAnchoring(scene_dir, prior_folder="metric_depth", weight=0.1, min_agree=2, start_iter=500, refresh=250,
+               max_depth_ratio=2.0, max_anchor_residual=0.25, min_anchor_pixels=256, fit_set="anchor",
+               supervise_set="constrained")</code></pre>
+<p>Holds the observation partition, the anchored prior, and the depth loss of the training cameras of one scene.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scene_dir</code></td>
+<td>required</td>
+<td>Prepared scene folder</td>
+</tr>
+<tr>
+<td><code>prior_folder</code></td>
+<td><code>metric_depth</code></td>
+<td>Folder of the depth prior files inside the scene folder</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>0.1</td>
+<td>Loss weight <span class="arithmatex">\(\lambda\)</span></td>
+</tr>
+<tr>
+<td><code>min_agree</code></td>
+<td>2</td>
+<td>Anchor threshold <span class="arithmatex">\(a_{\min}\)</span></td>
+</tr>
+<tr>
+<td><code>start_iter</code></td>
+<td>500</td>
+<td>First iteration of the partition updates and the depth loss</td>
+</tr>
+<tr>
+<td><code>refresh</code></td>
+<td>250</td>
+<td>Partition update interval in iterations</td>
+</tr>
+<tr>
+<td><code>max_depth_ratio</code></td>
+<td>2.0</td>
+<td>Extrapolation factor <span class="arithmatex">\(\kappa\)</span></td>
+</tr>
+<tr>
+<td><code>max_anchor_residual</code></td>
+<td>0.25</td>
+<td>Maximum median relative residual of an accepted scale fit</td>
+</tr>
+<tr>
+<td><code>min_anchor_pixels</code></td>
+<td>256</td>
+<td>Minimum number of pixels of an accepted scale fit</td>
+</tr>
+<tr>
+<td><code>fit_set</code></td>
+<td><code>anchor</code></td>
+<td>Pixels of the scale fit, <code>anchor</code> for the anchor set or <code>valid</code> for all valid pixels</td>
+</tr>
+<tr>
+<td><code>supervise_set</code></td>
+<td><code>constrained</code></td>
+<td>Pixels of the depth loss, <code>constrained</code> for the constrained set or <code>valid</code> for all valid pixels</td>
+</tr>
+</tbody>
+</table>
+<p>Other values of <code>fit_set</code> and <code>supervise_set</code> raise a <code>ValueError</code>. The command <code>python -m opda.train</code> creates the class
+with the default values for <code>--method opda</code> and with <code>fit_set="valid"</code> and <code>supervise_set="valid"</code> for <code>--method global</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active(iteration)</code></td>
+<td><code>True</code> from iteration <code>start_iter</code></td>
+</tr>
+<tr>
+<td><code>should_refresh(iteration)</code></td>
+<td><code>True</code> when <code>active(iteration)</code> holds and the iteration is a multiple of <code>refresh</code></td>
+</tr>
+<tr>
+<td><code>prior(camera, device)</code></td>
+<td>Depth prior of the camera as a tensor on <code>device</code>, or <code>None</code> when the file does not exist</td>
+</tr>
+<tr>
+<td><code>rebuild(cameras, rendered_depths)</code></td>
+<td>Dictionary <code>stats</code> after the update of the partition and the anchored prior of every camera</td>
+</tr>
+<tr>
+<td><code>loss(camera, rendered_depth)</code></td>
+<td>OPDA loss of the camera as a scalar tensor</td>
+</tr>
+</tbody>
+</table>
+<p><code>prior</code> reads the file <code>&lt;scene_dir&gt;/&lt;prior_folder&gt;/&lt;name&gt;.npy</code>, where <code>&lt;name&gt;</code> is <code>image_name</code> with or without the file
+extension, and keeps the depth map in memory.</p>
+<p><code>rebuild</code> takes the list of the training cameras and the list of their rendered depths, each a tensor of shape <code>(H, W)</code>
+in meters. It runs without gradient propagation and replaces the stored anchored prior and constrained set of every
+camera. A depth prior with a different size is resampled to the size of the rendered depth with bilinear interpolation.
+A camera without a depth prior or without an accepted scale fit receives no depth loss until the next call. The output is
+also stored in the attribute <code>stats</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field of <code>stats</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>views</code></td>
+<td>Number of cameras with an accepted scale fit</td>
+</tr>
+<tr>
+<td><code>anchor_pixels</code></td>
+<td>Number of pixels of the fit set over these cameras</td>
+</tr>
+<tr>
+<td><code>supervised_pixels</code></td>
+<td>Number of pixels that receive the depth loss over these cameras</td>
+</tr>
+</tbody>
+</table>
+<p><code>loss</code> takes the rendered depth of the selected camera with gradient propagation. The output is zero when the camera has
+no accepted scale fit or no supervised pixel.</p>
+<h2 id="use-in-a-training-loop">Use in a training loop</h2>
+<pre class="highlight"><code class="language-python">import torch
+from opda import DepthAnchoring
+
+anchoring = DepthAnchoring(scene_dir)
+
+for iteration in range(1, iterations + 1):
+    if anchoring.should_refresh(iteration):
+        with torch.no_grad():
+            depths = [render_depth(camera) for camera in train_cameras]
+        anchoring.rebuild(train_cameras, depths)
+
+    camera = select_camera()
+    depth = render_depth(camera)
+    loss = backbone_loss(camera)
+    if anchoring.active(iteration):
+        loss = loss + anchoring.loss(camera, depth)
+    loss.backward()</code></pre>
+<p>The names <code>render_depth</code>, <code>select_camera</code>, and <code>backbone_loss</code> stand for the renderer, the camera selection, and the
+objective of the host code. The file <code>opda/train.py</code> and the patch of 2DGS contain the two complete integrations.</p>
+<h2 id="opdacolmap">opda.colmap</h2>
+<p>The module reads the text files of a COLMAP model.</p>
+<pre class="highlight"><code class="language-python">qvec2rotmat(q)</code></pre>
+<p>Converts a quaternion <code>(w, x, y, z)</code> to a rotation matrix of size 3 by 3.</p>
+<pre class="highlight"><code class="language-python">read_images_txt(path)</code></pre>
+<p>Reads <code>images.txt</code>. The output is a list with one tuple <code>(image_id, qvec, tvec, camera_id, name)</code> for each image in the
+order of the file, where <code>qvec</code> and <code>tvec</code> are arrays with the rotation quaternion and the translation from world to
+camera coordinates.</p>
+<pre class="highlight"><code class="language-python">read_cameras_txt(path)</code></pre>
+<p>Reads <code>cameras.txt</code>. The output is a dictionary from the camera identifier to a dictionary with the fields <code>model</code>,
+<code>width</code>, <code>height</code>, and <code>params</code>.</p>
+<pre class="highlight"><code class="language-python">read_points3d_txt(path)</code></pre>
+<p>Reads <code>points3D.txt</code>. The output is the pair <code>(xyz, tracks)</code>, where <code>xyz</code> is an array of shape <code>(N, 3)</code> with the point
+coordinates, and <code>tracks</code> is a list with the identifiers of the images that observe each point.</p>
+<pre class="highlight"><code class="language-python">training_cameras(scene_dir, n_views)</code></pre>
+<p>Lists the training cameras of a prepared scene from <code>split_&lt;n_views&gt;.json</code>, <code>sparse/0/cameras.txt</code>,
+<code>sparse/0/images.txt</code>, and <code>poses_bounds.npy</code>. Each entry is a dictionary with the fields below.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Numbered name of the photograph without the file extension</td>
+</tr>
+<tr>
+<td><code>R</code>, <code>t</code></td>
+<td>Rotation matrix and translation vector from world to camera coordinates</td>
+</tr>
+<tr>
+<td><code>fx</code>, <code>fy</code>, <code>cx</code>, <code>cy</code></td>
+<td>Focal lengths and principal point of the ETH3D calibration in pixels</td>
+</tr>
+<tr>
+<td><code>width</code>, <code>height</code></td>
+<td>Image size of the ETH3D calibration in pixels</td>
+</tr>
+<tr>
+<td><code>near</code>, <code>far</code></td>
+<td>Depth bounds of the camera in meters</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../reproduce/" class="btn btn-neutral float-left" title="Reproducing the results"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../data/" class="btn btn-neutral float-right" title="Data and released files">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../reproduce/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../data/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

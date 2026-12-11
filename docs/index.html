@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPDA: Observation Partitioned Depth Anchoring for Surface Reconstruction of Built Environments with Sparse View Gaussian Splatting</title>
+<meta name="description" content="OPDA calibrates a monocular depth prior only on pixels where several training cameras agree and applies the depth loss to the remaining pixels, for surface reconstruction of built environments from twelve photographs.">
+<meta name="author" content="Tadesse G. Wakjira, Hana L. Goshu">
+<meta name="keywords" content="sparse view reconstruction, Gaussian splatting, monocular depth prior, metric depth, terrestrial laser scanning, built environment, construction, AI4RISE Lab">
+<link rel="canonical" href="https://twakjira.github.io/OPDA/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="OPDA: Observation Partitioned Depth Anchoring for Surface Reconstruction of Built Environments with Sparse View Gaussian Splatting">
+<meta property="og:description" content="Observation partitioned depth anchoring raises the mean F score at 25 mm against laser scans of seven ETH3D scenes from 0.385 to 0.443 with twelve training photographs.">
+<meta property="og:url" content="https://twakjira.github.io/OPDA/">
+<meta property="og:image" content="https://twakjira.github.io/OPDA/assets/fig_architecture.jpg">
+<meta property="og:site_name" content="OPDA">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OPDA for Sparse View Surface Reconstruction of Built Environments">
+<meta name="twitter:description" content="A monocular depth prior calibrated where the training views agree and applied where they do not.">
+<meta name="twitter:image" content="https://twakjira.github.io/OPDA/assets/fig_architecture.jpg">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-brand"><span>OP</span>DA</span>
+    <a class="navlink" href="#abstract">Abstract</a>
+    <a class="navlink" href="#method">Method</a>
+    <a class="navlink" href="#results">Results</a>
+    <a class="navlink" href="#explore">Explore</a>
+    <a class="navlink" href="#code">Code</a>
+    <a class="navlink" href="#citation">Citation</a>
+  </div>
+</nav>
+
+<div class="section title-section fadein">
+  <h1 class="project-title">
+    <span class="accent">OPDA</span>: Observation Partitioned Depth Anchoring for Surface Reconstruction of Built Environments with Sparse View Gaussian Splatting
+  </h1>
+  <div class="authors">
+    <a href="https://www.ai4riselab.com" target="_blank" rel="noopener">Tadesse G. Wakjira</a><sup>1</sup>,
+    <a href="https://hanagoshu.com" target="_blank" rel="noopener">Hana L. Goshu</a><sup>2</sup>
+  </div>
+  <div class="affiliations">
+    <span><sup>1</sup>Kennesaw State University</span>
+    <span><sup>2</sup>The Hong Kong Polytechnic University</span>
+  </div>
+  <div class="buttons-row">
+    <a class="pill pill-paper pill-disabled" href="#" onclick="return false;"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper</a>
+    <a class="pill pill-method" href="#method"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Method</a>
+    <a class="pill pill-method" href="#explore"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Explore</a>
+    <a class="pill pill-method" href="manual/"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Docs</a>
+    <a class="pill pill-code" href="https://github.com/twakjira/OPDA" target="_blank" rel="noopener noreferrer"><svg class="pill-icon" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+    <a class="pill pill-data" href="https://www.eth3d.net/datasets" target="_blank" rel="noopener noreferrer"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>Data</a>
+  </div>
+</div>
+
+<div class="section reveal" id="abstract">
+  <h2>Abstract</h2>
+  <p class="abstract-text">
+    Site photographs rarely show a surface from more than a few positions, and a monocular depth
+    prior calibrated on every pixel can be biased by geometry that few cameras observe. OPDA counts the
+    training cameras that agree with the rendered depth of each pixel. Pixels with at least two
+    agreeing cameras calibrate the scale of a monocular metric depth prediction, and the depth loss
+    acts only on the remaining pixels. Against ground truth laser scans of seven ETH3D scenes, OPDA
+    attains a significantly higher F score at 25 mm than every baseline model, 14.8% above SparseSurf on
+    average over the seven scenes. On six held-out ETH3D scenes, the average increase is 44.4%.
+  </p>
+  <div class="metric-row">
+    <div class="metric-card primary"><div class="label">Mean F score at 25 mm</div><div class="value">0.443</div></div>
+    <div class="metric-card"><div class="label">Average F score increase over SparseSurf</div><div class="value">+14.8<span class="unit">%</span></div></div>
+    <div class="metric-card accent-green"><div class="label">Average completeness increase over SparseSurf</div><div class="value">+17.6<span class="unit">%</span></div></div>
+    <div class="metric-card"><div class="label">Training photographs</div><div class="value">12</div></div>
+  </div>
+</div>
+
+<div class="section reveal" id="method">
+  <h2>Method</h2>
+  <figure class="architecture">
+    <img src="assets/fig_architecture.jpg" alt="Architecture of OPDA: the rendered depth of each training view gives an agreement count, the count splits the valid pixels into an anchor set and a constrained set, the anchor set calibrates the monocular prior and the constrained set receives the depth loss.">
+    <p class="caption">One partition of the valid pixels sets the calibration and the supervision of the monocular prior.</p>
+  </figure>
+  <div class="module-list">
+    <p><strong>M1. Agreement across views.</strong>
+      The rendered depth of each pixel is reprojected into the other training cameras and counted as
+      agreeing within max(0.02 z, 20 mm).</p>
+    <p><strong>M2. Observation partition.</strong>
+      Pixels with at least two agreeing cameras form the anchor set. The remaining valid pixels form a
+      disjoint constrained set.</p>
+    <p><strong>M3. Anchored calibration.</strong>
+      The median ratio of rendered to predicted depth on the anchor set scales the metric depth of
+      Depth Anything 3.</p>
+    <p><strong>M4. Constrained depth loss.</strong>
+      A relative depth loss with weight 0.1 acts on the constrained set alone.</p>
+    <p><strong>M5. Refresh schedule.</strong>
+      The partition and the fit are recomputed every 250 iterations from iteration 500 inside the
+      SparseSurf objective.</p>
+    <p><strong>M6. Camera coverage.</strong>
+      The training cameras that see each laser scan point are counted to report the percentage of a surface
+      seen by one or two cameras.</p>
+  </div>
+  <figure class="architecture">
+    <img src="assets/fig_partition.jpg" loading="lazy" alt="An office photograph, its agreement count, and the resulting anchor set and constrained set.">
+    <p class="caption">Agreement count and partition for an office view.</p>
+  </figure>
+</div>
+
+<div class="section wide reveal" id="results">
+  <h2>Results</h2>
+
+  <div class="results-subhead">F score at 25 mm against ground truth laser scans</div>
+  <div class="table-wrap">
+    <table data-sortable>
+      <thead><tr><th>Method</th><th>Terrace</th><th>Pipes</th><th>Office</th><th>Courtyard</th><th>Electro</th><th>Facade</th><th>Delivery</th><th>Mean</th></tr></thead>
+      <tbody>
+        <tr><td>3DGS</td><td>0.241</td><td>0.220</td><td>0.165</td><td>0.183</td><td>0.058</td><td>0.197</td><td>0.052</td><td>0.159</td></tr>
+        <tr><td>2DGS</td><td>0.239</td><td>0.201</td><td>0.134</td><td>0.186</td><td>0.062</td><td>0.185</td><td>0.047</td><td>0.150</td></tr>
+        <tr><td>SparseSurf</td><td>0.634</td><td>0.511</td><td>0.325</td><td>0.396</td><td>0.298</td><td>0.339</td><td>0.190</td><td>0.385</td></tr>
+        <tr class="ours"><td>OPDA</td><td>0.722</td><td>0.577</td><td>0.438</td><td>0.441</td><td>0.373</td><td>0.363</td><td>0.187</td><td>0.443</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Means over three seeds for every method, with 3DGS and 2DGS at their default 30,000 iterations,
+    without similarity alignment.</p>
+
+  <div class="results-subhead">Partition ablation</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Configuration</th><th>Mean F score</th><th>F score decrease (%)</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>OPDA</td><td>0.443</td><td>N/A</td></tr>
+        <tr><td>Fit and loss on all valid pixels</td><td>0.414</td><td>6.7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The two rows differ only in the pixels used for the scale fit and for the depth loss. Decrease relative to OPDA, averaged over the seven scenes.</p>
+
+  <div class="results-subhead">Rendering quality on evaluation views</div>
+  <div class="table-wrap">
+    <table data-sortable data-lower="3">
+      <thead><tr><th>Method</th><th>PSNR (dB)</th><th>SSIM</th><th>LPIPS</th></tr></thead>
+      <tbody>
+        <tr><td>SparseSurf</td><td>16.43</td><td>0.652</td><td>0.439</td></tr>
+        <tr class="ours"><td>OPDA</td><td>16.79</td><td>0.666</td><td>0.427</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="results-subhead">F score at 25 mm on six held-out ETH3D scenes</div>
+  <div class="table-wrap">
+    <table data-sortable>
+      <thead><tr><th>Method</th><th>Kicker</th><th>Meadow</th><th>Playground</th><th>Relief</th><th>Relief 2</th><th>Terrains</th><th>Mean</th></tr></thead>
+      <tbody>
+        <tr><td>SparseSurf</td><td>0.069</td><td>0.537</td><td>0.201</td><td>0.336</td><td>0.339</td><td>0.109</td><td>0.265</td></tr>
+        <tr class="ours"><td>OPDA</td><td>0.126</td><td>0.578</td><td>0.233</td><td>0.405</td><td>0.419</td><td>0.236</td><td>0.333</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Means over three seeds, with the settings of OPDA fixed before these scenes were evaluated. Average increase 44.4%.</p>
+
+  <div class="results-subhead">F score at 25 mm of 2DGS with the OPDA loss</div>
+  <div class="table-wrap">
+    <table data-sortable>
+      <thead><tr><th>Method</th><th>Terrace</th><th>Pipes</th><th>Office</th><th>Courtyard</th><th>Electro</th><th>Facade</th><th>Delivery</th><th>Mean</th></tr></thead>
+      <tbody>
+        <tr><td>2DGS</td><td>0.239</td><td>0.201</td><td>0.134</td><td>0.186</td><td>0.062</td><td>0.181</td><td>0.047</td><td>0.150</td></tr>
+        <tr class="ours"><td>2DGS with the OPDA loss</td><td>0.329</td><td>0.291</td><td>0.219</td><td>0.227</td><td>0.071</td><td>0.206</td><td>0.071</td><td>0.202</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Means over three seeds, with seeds 0 and 1 for the facade in both rows. Average increase 35.6%, with a 95% confidence interval from 21.9% to 50.2%.</p>
+
+  <div class="fig-grid">
+    <figure class="architecture">
+      <img src="assets/fig_main_results.jpg" loading="lazy" alt="F score at 25 mm of every seed for the seven scenes and four methods.">
+      <p class="caption">F score at 25 mm of every seed.</p>
+    </figure>
+    <figure class="architecture">
+      <img src="assets/fig_thresholds.jpg" loading="lazy" alt="F score of SparseSurf and OPDA against the distance threshold from 2 to 50 mm for the seven scenes and their mean.">
+      <p class="caption">F score against the distance threshold.</p>
+    </figure>
+  </div>
+</div>
+
+<div class="section wide reveal" id="explore">
+  <h2>Explore the reconstructions</h2>
+  <p class="lead">Drag the divider to wipe between SparseSurf and OPDA on an evaluation view of each scene, shown as
+    surface normals or as the rendered image.</p>
+  <div class="viewer" id="viewer">
+    <div class="viewer-bar">
+      <div class="frame-tabs" id="dtabs"></div>
+      <span class="viewer-spacer"></span>
+      <div class="frame-tabs" id="ftabs"></div>
+    </div>
+    <div class="viewer-stage">
+      <div class="stage-frame" id="stage">
+        <img id="base" alt="SparseSurf">
+        <img id="top" class="top" alt="OPDA">
+        <span class="stage-label left">SparseSurf</span>
+        <span class="stage-label right">OPDA</span>
+        <div class="handle"><span class="handle-grip">&#9666;&#9656;</span></div>
+      </div>
+      <div class="stage-side">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="stage-meta" id="meta"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section reveal" id="code">
+  <h2>Code</h2>
+  <div class="callout">The source code, the training photograph indices of the 13 scenes and the usage commands are available in the <a href="https://github.com/twakjira/OPDA" target="_blank" rel="noopener noreferrer">repository</a>. The <a href="manual/">documentation</a> describes the installation, the method and the reproduction of the results.</div>
+</div>
+
+<div class="section reveal" id="citation">
+  <h2>Citation</h2>
+  <div class="citation-block">@article{wakjira2026opda,<br>
+&nbsp;&nbsp;title&nbsp;&nbsp;&nbsp;= {OPDA: Observation partitioned depth anchoring for surface reconstruction<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of built environments with sparse view Gaussian splatting},<br>
+&nbsp;&nbsp;author&nbsp;&nbsp;= {Wakjira, Tadesse G. and Goshu, Hana L.},<br>
+&nbsp;&nbsp;journal&nbsp;= {Under Review},<br>
+&nbsp;&nbsp;year&nbsp;&nbsp;&nbsp;&nbsp;= {2026}<br>
+}</div>
+</div>
+
+<footer>
+  Developed by the <a href="https://www.ai4riselab.com" target="_blank" rel="noopener">AI4RISE Lab</a>
+</footer>
+
+</body>
+</html>
